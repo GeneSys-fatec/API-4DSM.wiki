@@ -80,7 +80,7 @@ A Metodologia Scrum estabelece conjuntos de regras e práticas de gestão para g
 9. Alterar a tarefa para o status _Concluído_.
 
 | Branch | Descrição |
-|--------|------------|
+|------------|------------|
 | **GEN-001** | Branch criada por tarefa (numeração de acordo com a task no Jira). |
 | **develop** | Branch de desenvolvimento. |
 | **release** | Criada a partir da `develop` → utilizada para testes finais, correções de bugs e ajustes antes do merge na `master`. |
