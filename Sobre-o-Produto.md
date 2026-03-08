@@ -1,0 +1,1 @@
+# 🌦️ ClimaSense - Sistema de Coleta de Dados de Estações Meteorológicas
