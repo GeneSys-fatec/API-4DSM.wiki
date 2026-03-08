@@ -50,6 +50,8 @@ A Metodologia Scrum estabelece conjuntos de regras e práticas de gestão para g
 | **Sprint Backlog** | Itens do Product Backlog escolhidos para a Sprint + plano de execução. |
 | **Incremento** | Resultado final da Sprint. Deve estar pronto para uso e atender à Definition of Done (DoD). |
 
+📍Documentação Completa → <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Metodologia-Ágil'>Metodologia Ágil (Scrum)</a>
+
 <br>
 
 ## 🏷️ 2. Controle de Versão
@@ -63,6 +65,10 @@ A Metodologia Scrum estabelece conjuntos de regras e práticas de gestão para g
 - `1.2.5` → `1.2.6` (correção de bug)
 - `1.2.6` → `1.3.0` (nova funcionalidade)
 - `1.3.2` → `2.0.0` (mudança incompatível)
+
+<br>
+
+📍Documentação Completa → <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Controle-de-Versão'>Controle de Versão</a>
 
 <br>
 
@@ -81,10 +87,12 @@ A Metodologia Scrum estabelece conjuntos de regras e práticas de gestão para g
 
 | Branch | Descrição |
 |------------|------------|
-| **GEN-001** | Branch criada por tarefa (numeração de acordo com a task no Jira). |
-| **develop** | Branch de desenvolvimento. |
-| **release** | Criada a partir da `develop` → utilizada para testes finais, correções de bugs e ajustes antes do merge na `master`. |
-| **master** | Branch principal de produção. |
+| **GEN-001**  | Branch criada por tarefa (numeração de acordo com a task no Jira). |
+| **develop**  | Branch de desenvolvimento. |
+| **release**  | Criada a partir da `develop` → utilizada para testes finais, correções de bugs e ajustes antes do merge na `master`. |
+| **master**  | Branch principal de produção. |
+
+📍Documentação Completa → <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Fluxo-de-Desenvolvimento'>Fluxo de Desenvolvimento</a>
 
 <br>
 
@@ -183,6 +191,8 @@ Uma tarefa é considerada **pronta** quando:
 
 ## 🚀 7. Deploy (CI/CD)
 
+📍Documentação Completa → <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Deploy-Automático'>Deploy Automático</a>
+
 <br>
 
 ## 📊 8. Métricas de Processo
@@ -195,6 +205,8 @@ Uma tarefa é considerada **pronta** quando:
 | **MTTR** | ≤ 72h | Tempo médio de correção de falhas. |
 | **Deploy Frequency** | ≥ 1/semana | Frequência de deploys do sistema. |
 | **Code Review Time** | ≤ 24h | Tempo médio para revisão de Pull Requests. |
+
+📍Documentação Completa → <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Garantia-de-Qualidade'>Garantia de Qualidade (QA)</a>
 
 <br>
 
@@ -221,9 +233,11 @@ Uma tarefa é considerada **pronta** quando:
 
 ## 📚 10. Documentação Relacionada
 
--
--
--
+- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Metodologia-Ágil'>Metodologia Ágil (Scrum)</a>
+- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Controle-de-Versão'>Controle de Versão</a>
+- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Fluxo-de-Desenvolvimento'>Fluxo de Desenvolvimento</a>
+- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Deploy-Automático'>Deploy Automático</a>
+- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Garantia-de-Qualidade'>Garantia de Qualidade (QA)</a>
 
 ---
 Essa estrutura integrada contribui para maior organização, qualidade e eficiência ao longo de todo o ciclo de desenvolvimento do projeto.
