@@ -129,12 +129,12 @@ Uma tarefa é considerada **pronta para ser iniciada** quando:
 
 ### Definition of Done
 Uma tarefa é considerada **pronta** quando:
-- [x]  Código revisado e integrado
-- [x]  Testes unitários aprovados
-- [x]  Critérios de aceitação atendidos
-- [x]  Regras de negócio respeitadas
-- [x]  Documentação atualizada
-- [x]  Interface implementada conforme mockups
+- [x]  Código revisado e integrado.
+- [x]  Testes unitários aprovados.
+- [x]  Critérios de aceitação atendidos.
+- [x]  Regras de negócio respeitadas.
+- [x]  Documentação atualizada.
+- [x]  Interface implementada conforme mockups.
 
 <br>
 
