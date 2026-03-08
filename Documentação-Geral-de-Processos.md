@@ -1,7 +1,7 @@
-## 📜 Documentação de Processos
-Este documento apresenta uma visão consolidada de todos os processos adotados no desenvolvimento do projeto, integrando metodologia, versionamento e fluxo de trabalho.
+## 📜 Documentação Geral de Processos
+Este documento apresenta a estrutura dos processos utilizados no desenvolvimento do projeto, contemplando a metodologia de trabalho, o controle de versionamento e o fluxo de desenvolvimento adotado pela equipe.
 
-(fluxograma)
+![Fluxograma do Processo de Desenvolvimento](https://github.com/user-attachments/assets/26d977a8-6730-41db-ad19-6206cb5537a4)
 
 ## 📁 Estrutura de Processos 
 O desenvolvimento do projeto é organizado em três pilares fundamentais:
@@ -226,5 +226,5 @@ Uma tarefa é considerada **pronta** quando:
 -
 
 ---
-Esta estrutura integrada garante qualidade, previsibilidade e eficiência em todo o ciclo de desenvolvimento do projeto.
+Essa estrutura integrada contribui para maior organização, qualidade e eficiência ao longo de todo o ciclo de desenvolvimento do projeto.
 
