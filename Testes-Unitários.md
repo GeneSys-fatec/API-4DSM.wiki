@@ -1,69 +1,74 @@
 # ☑️ Testes Unitários
+# Padrões de Testes Unitários
 
 ## 1. Objetivo e Definição
-O objetivo deste nível de teste é validar a comunicação, a troca de dados e os contratos estabelecidos entre dois ou mais módulos internos da nossa aplicação em Node.js. O foco é garantir que os componentes, que já foram testados isoladamente (via testes unitários), funcionem corretamente quando conectados.
-## 2. Escopo e Fronteiras de teste
-### Dentro do escopo:
-- Fluxos críticos de negócio que envolvem múltiplos módulos(MVP)
+O teste unitário constitui a base da pirâmide de qualidade de software do projeto. O objetivo deste nível é garantir que a menor parte testável do código funcione corretamente de forma isolada de bancos de dados, redes, APIs externas e do sistema de arquivos. A execução deve ocorrer de forma rápida, permitindo um ciclo de feedback contínuo durante o desenvolvimento.
 
-- Comunidação entre a camada de Controller e a camada de Service/Use Case
-- Integração entre  a aplicação e Banco de Dados validando a persistencia e recuperação de dados
+## 2. Escopo: O que é uma Unidade de Teste?
+No contexto da arquitetura Node.js com TypeScript adotada, as seguintes estruturas são consideradas unidades testáveis:
 
-### Fora do escopo de testes integrados:
-- Testes de Interface do Usuário (UI)
-- Validações de lógica isolada de uma única função
-## 3. Arquitetura e Ambiente de Execução
-- **Ferramentas Base:** Os testes serão orquestrados pelo Vitest, atuando em conjunto com o Supertest para disparar e validar as requisições HTTP na API do sistema.
+* **Casos de Uso / Services:** A lógica de negócio pura da aplicação.
+* **Controllers:** O tratamento de requisições e respostas.
+* **Métodos de Classe e Funções Anônimas:** Algoritmos de cálculo, formatação de dados e validações customizadas.
 
+## 3. Ferramentas e Padrões de Escrita
 
-- **Comunicação Real (Sem Mocks):** Diferente dos testes unitários, as conexões e acessos a dados não serão mockados. O objetivo central é validar o fluxo real entre os módulos e a persistência efetiva no banco de dados.
+### Estrutura de Diretórios e Nomenclatura
+* Todo arquivo de teste unitário deve obrigatoriamente utilizar o sufixo `.test.ts`.
+* Os arquivos devem ser criados dentro do diretório `/tests/unit`.
 
-
-- **Isolamento via Docker:** Para não poluir bases de desenvolvimento ou produção, os testes consumirão instâncias efêmeras e descartáveis do banco de dados (como contêineres Docker de PostgreSQL ou MongoDB) levantadas exclusivamente para o ciclo de testes.
+### Framework e Mocks
+* **Ferramenta Base:** O framework Vitest será utilizado como ferramenta principal de execução e asserção, garantindo alta performance e alinhamento nativo com o ecossistema de compilação do projeto.
 
 
-- **Esteira (CI/CD):** A execução automatizada ocorrerá no GitHub Actions (ou GitLab CI) utilizando runners Linux. A própria pipeline orquestrará a inicialização dos contêineres de banco de dados antes de disparar a suíte de integração.
-
-## 4. Controle de Estado do Banco de Dados (Setup e Teardown)
-   Como nossos testes de integração se comunicam com um banco de dados real em contêineres, é estritamente proibido que um teste dependa de dados inseridos por outro. Para evitar instabilidade (flaky tests), o controle de estado deve seguir duas regras:
-
-- **Setup (Preparação Inicial):** Nenhum teste deve presumir que o banco já possui dados. Se um teste precisa buscar um "Produto", o próprio arquivo de teste deve inserir esse "Produto" fictício no banco de dados antes da asserção (usando os blocos beforeAll ou beforeEach do Vitest).
+* **Isolamento Total:** É mandatório utilizar a API nativa do Vitest (como ``vi.mock()``, ``vi.spyOn()``) para simular dependências fora da unidade testada, garantindo o isolamento determinístico da estrutura.
 
 
-- **Teardown (Limpeza Obrigatória):** É mandatório limpar as tabelas/coleções utilizadas após a execução. Todo arquivo de teste de integração deve utilizar os ganchos do framework (como ``afterEach`` ou ``afterAll``) para deletar os registros que criou, devolvendo o banco de dados ao seu estado vazio e isolado para o próximo teste da fila.
+* **Validação:** A função `expect()` deve ser utilizada para testar as saídas esperadas da unidade perante as ações executadas.
 
-## 5. Critérios de Sucesso e Falha
-### Critérios de Sucesso:
+### Estrutura do Teste e Exemplos Práticos
 
-- **Respeito aos Contratos de Dados:** A comunicação entre as camadas (ex: Controllers, Services e Repositories) ocorre sem quebra de tipagem ou formatação, validando que as interfaces se integram perfeitamente.
+* **Clareza e Descrição:** Deve-se utilizar o bloco `it` ou `test` para exibir uma string explicativa clara sobre o comportamento específico que o teste visa garantir. A descrição deve focar no comportamento esperado e na condição testada.
+    * **Padrão Incorreto:** `it('testa o desconto', () => { ... })`
+    * **Padrão Correto:** `it('deve calcular o valor total com desconto aplicado corretamente', () => { ... })`
 
+* **Padrão AAA (Arrange, Act, Assert):** Todo teste deve, preferencialmente, seguir o padrão estrutural de três etapas para manter a legibilidade e a organização. O bloco de código abaixo ilustra a aplicação prática deste padrão:
 
-- **Efeitos Colaterais no Banco de Dados:** O estado do banco de dados após a operação reflete o comportamento esperado. As persistências são validadas conferindo se os registros foram criados, alterados ou removidos corretamente, respeitando chaves estrangeiras.
+```typescript
+import { describe, it, expect } from 'vitest';
+import { calcularTotalComDesconto } from './calculadora-service';
 
+describe('CalculadoraService', () => {
+  it('deve calcular o valor total com desconto aplicado corretamente', () => {
+    // 1. Arrange (Preparar o estado e as variáveis)
+    const valorBase = 100;
+    const porcentagemDesconto = 20;
+    const resultadoEsperado = 80;
 
-- **Fidelidade do Protocolo HTTP:** A API responde de forma semântica através das requisições simuladas pelo supertest, retornando os Status Codes adequados para cenários de sucesso (200, 201) e cenários de erro de cliente (400, 401, 404).
+    // 2. Act (Agir / Executar a função testada)
+    const resultado = calcularTotalComDesconto(valorBase, porcentagemDesconto);
 
-### Critérios de Falha (Regressões):
+    // 3. Assert (Verificar se a saída corresponde ao esperado)
+    expect(resultado).toBe(resultadoEsperado);
+  });
+});
+```
+## 4. Integração Contínua (CI/CD) e Execução
 
-- **Timeouts e Gargalos:** A aplicação falha em tratar o tempo limite de resposta ao se comunicar com instâncias de banco de dados ou serviços externos, resultando em requisições pendentes.
+A execução da suíte unitária integra o fluxo obrigatório de Integração Contínua (CI/CD).
 
+* **Ambiente Local:** Antes de enviar a task para a branch correspondente no repositório remoto, os testes unitários devem ser executados localmente através do comando `npm run test:unit`.
+* **Automatização na Esteira (CI):** Após o envio, os testes serão executados automaticamente pela esteira de CI/CD em todo commit e por Pull Request (PR) aberto. Isso abrange primariamente os PRs que apontam para a branch `develop`.
+* **Critério de Validação:** Este processo serve para a validação técnica da equipe quanto ao que está sendo entregue e para manter os desenvolvedores cientes caso uma nova funcionalidade quebre parte da aplicação em ambiente remoto.
 
-- **Exceções de Persistência Não Tratadas:** O código falha em capturar e tratar erros nativos do banco de dados (como violações de constraints de valores únicos ou null), resultando em falhas de servidor (500).
+## 5. Responsabilidades da Equipe
 
+Em conformidade com o Guia de Desenvolvimento do projeto, a qualidade do código possui responsáveis definidos no fluxo de trabalho:
 
-- **Baixa Resiliência:** Queda total ou interrupção do processo da aplicação ao receber cargas (payloads) inesperadas ou retornos malformados de módulos integrados.
+### Responsabilidades do Desenvolvedor da Feature
+* O desenvolvedor responsável deve sempre entregar, juntamente da task, pelo menos um teste unitário que valide a nova feature desenvolvida.
+* Quando a inserção de uma nova feature quebra um teste que encontrava-se anteriormente funcional, é estritamente dever do desenvolvedor da feature atual resolver o erro antes de entregar a task para revisão.
 
-## 6. Fluxo de Desenvolvimento e Pull Requests
-- **Localmente:** O desenvolvedor responsável pela feature deve escrever os testes de integração na pasta ``/tests/integration``. Conforme o fluxo do projeto, é obrigatório testar o código localmente (com o ambiente Docker ativo) antes de criar o Pull Request (PR) para a branch ``develop``.
-
-
-- **Regra de Commit e Revisão:** Modificações ou adições de testes devem utilizar o tipo de commit ``<test>``. Durante a etapa de "Em revisão/Validação interna", o Desenvolvedor Revisor (Code Review) deve garantir que o teste de integração foi incluído e faz sentido antes de aprovar e realizar o merge na develop. PRs sem testes adequados devem receber um comentário do tipo "Correção" ou "Dúvida".
-
-
-- **Execução na Esteira (CI)**: Devido ao tempo de setup (subir contêineres de banco de dados e popular dados), a execução automatizada ocorrerá nos seguintes pontos críticos:
-
-    - Nos PRs abertos apontando para a branch ``develop``.
-    - Nos PRs criados da ``develop`` para a branch ``release``, servindo como critério de bloqueio ou aprovação para a etapa de homologação.
-
-
-- **Critério de Bloqueio (Quality Gate):** Falhas na execução dos testes na esteira resultarão na reprovação automática do build, bloqueando o merge e exigindo a correção imediata na respectiva branch pelo desenvolvedor responsável.
+### Responsabilidades do Revisor do Código (Code Review)
+* Ao avaliar a aprovação de um PR, o desenvolvedor designado como revisor deve verificar de forma ativa se a task contempla um teste unitário de valor que abranja a regra de negócio.
+* Se a submissão não contemplar testes adequados, o PR deverá receber um comentário do tipo "Correção", o qual atua como um bloqueio que impede a aprovação final e o merge para a branch `develop`.
