@@ -68,7 +68,7 @@ Indicado para desenvolvimentos de software onde os requisitos mudam com certa fr
 
 <br>
 
-## 🛠️ Ferramenta de Gestão
+## 🛠️ Ferramentas de Gestão
 ### Atlassian Jira
 - **Uso**: Gestão de tarefas, prazos e status.
 - **Recursos utilizados**:
@@ -121,3 +121,4 @@ Indicado para desenvolvimentos de software onde os requisitos mudam com certa fr
 ### 6. Retrospectiva da Sprint (Sprint Retrospective)
 - Reflexão sobre o processo: o que funcionou, o que melhorar.
 - Definição de ações de melhoria para a próxima Sprint.
+---
