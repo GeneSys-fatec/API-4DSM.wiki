@@ -1,208 +1,75 @@
-# 🚀 Deploy Automático
-
-**Aplicação · DevOps · Infraestrutura de Deploy**
-
----
-
+# Arquitetura e Deploy Automático
+ 
 ## 1. Arquitetura
-
-A aplicação está hospedada em instâncias **AWS EC2**, escolhidas pelo controle total sobre a infraestrutura, integração nativa com GitHub Actions via OIDC e capacidade de escala real. O ambiente utiliza o sistema operacional **Ubuntu Linux** pela sua leveza, estabilidade e ampla compatibilidade com ferramentas de produção.
-
-Toda a orquestração do CI/CD é feita via **GitHub Actions**, garantindo padronização, rastreabilidade e automação completa do pipeline — do push até o deploy em produção.
-
+ 
+A aplicação está hospedada em servidores **on-premise** (máquinas locais), escolhidos pelo controle total sobre o hardware, sem custo recorrente de cloud e acesso direto à rede interna. O ambiente utiliza o sistema operacional **Ubuntu Linux** pela sua leveza, estabilidade e ampla compatibilidade com ferramentas de produção.
+Toda a infraestrutura é orquestrada via **GitHub Actions com self-hosted runner**, garantindo padronização, rastreabilidade e automação completa do pipeline.
+ 
 ### 1.1 Carga Esperada e Escalabilidade
+ 
+O sistema foi projetado para suportar a carga combinada de três perfis de uso simultâneo:
 
-O sistema foi provisionado para suportar a carga atual com margem de segurança, utilizando instâncias **t3.small** em produção e **t3.micro** em staging.
+- Usuários administradores acessando o painel de monitoramento e gerenciamento
+- Usuários comuns acessando o site para visualização das informações e status do sistema
+- Estações de monitoramento enviando dados continuamente para processamento e geração de alertas
 
-Quando a aplicação crescer, é possível configurar **Auto Scaling Groups** sem alterar o workflow de deploy:
-
-- **Scale out automático** — nova EC2 sobe quando CPU > 70% por 5 minutos
-- **Scale in automático** — instâncias desnecessárias são desligadas em horários de baixo tráfego
-- O **Application Load Balancer (ALB)** distribui o tráfego automaticamente para as novas instâncias
-- O workflow do GitHub Actions **não precisa de nenhuma alteração** — ele aponta para o target group, não para uma instância
-
+O volume de alertas gerados é diretamente proporcional ao número de estações conectadas e às regras configuradas — em cenários críticos, múltiplos alertas podem ser disparados simultaneamente para todos os usuários cadastrados.
+A capacidade máxima suportada pela infraestrutura atual não foi mensurada formalmente, pois os testes de carga e estresse estão previstos para uma etapa futura do projeto. A arquitetura foi dimensionada com margem de segurança para a demanda esperada no estágio atual, podendo escalar verticalmente ou horizontalmente conforme o número de estações, usuários e volume de alertas cresça ao longo do projeto.
 ### 1.2 Custos
-
+ 
 Os custos estimados da infraestrutura são:
-
-| Recurso | Custo estimado |
-|---|---|
-| **EC2 t3.micro — staging** | Free Tier 12 meses / ~$8/mês após |
-| **EC2 t3.small — produção** | ~$15/mês |
-| **ALB — Application Load Balancer** | ~$16/mês + $0.008/LCU |
-| **RDS t3.micro — Multi-AZ** | ~$25/mês (inclui failover automático e backups) |
-| **CloudWatch Logs** | ~$0.50/GB ingerido — ~$2–5/mês para projetos médios |
-| **Elastic IPs** | Grátis quando associados a instância ativa |
-| **GitHub Actions** | Grátis para repositórios públicos; 2.000 min/mês em privados (Free) |
-
-No total, o cliente terá um investimento aproximado de **$65–80/mês** para staging e produção completos.
-
-> **💰 Contexto importante**
->
-> Soluções como Hostinger (~$15/mês) parecem mais baratas, mas não incluem Load Balancer ($16), banco gerenciado Multi-AZ ($25), monitoramento ($5+) nem escala automática. Reproduzir na Hostinger o que a AWS entrega nativamente custaria mais, seria inferior em confiabilidade e ainda exigiria manutenção manual constante.
-
+ 
+- **Servidor on-premise:** hardware próprio (custo único)
+- **Self-hosted Runner:** grátis — instalado diretamente no servidor
+- **GitHub Actions:** grátis para repositórios públicos; minutos ilimitados para self-hosted runners
+- **Energia e conectividade:** variável conforme contrato
+ 
+No total, o cliente terá um investimento concentrado no hardware inicial, sem mensalidade recorrente de cloud.
+ 
+> On-premise elimina o custo mensal de cloud (~$65–80/mês em uma infraestrutura AWS equivalente), mas transfere para o time a responsabilidade pela manutenção física e disponibilidade do hardware.
+ 
 ### 1.3 Política de Dados e Segurança
-
+ 
 - Todas as **rotas privadas** são protegidas por autenticação.
-- Dados sensíveis — como senhas e tokens — são **criptografados via AWS Secrets Manager** com rotação automática.
+- Dados sensíveis — como senhas e tokens — são **armazenados como GitHub Secrets**, nunca no código.
+- O self-hosted runner conecta ao GitHub **de dentro para fora** via HTTPS — nenhuma porta é aberta no firewall para receber conexões externas.
+- O runner é executado sob um **usuário dedicado sem privilégios de root**, isolando o processo de deploy do restante do sistema.
 - A política de persistência prevê que **todos os registros armazenados em produção devem ser mantidos**, garantindo integridade histórica e rastreabilidade.
-- Nenhuma credencial AWS (`AWS_ACCESS_KEY`) é armazenada no repositório — a autenticação é feita via **OIDC com IAM Roles temporárias**.
-- Toda ação de deploy é registrada automaticamente no **CloudTrail** e no **CloudWatch**.
-
+ 
 ### 1.4 Ambientes da Máquina
-
-A infraestrutura foi dividida em dois ambientes isolados: **Produção** e **Staging**, cada um possuindo instâncias EC2, banco de dados RDS e configurações de rede dedicadas dentro da mesma VPC.
-
+ 
+A máquina foi dividida em dois ambientes isolados: **Produção** e **Staging**, cada um possuindo rotas, banco de dados e configurações dedicadas.
+ 
 #### 1.4.1 Produção
-
+ 
 - Utilizado pelos usuários finais.
-- O banco de dados **não pode ser apagado**.
-- Inclui um **Application Load Balancer (ALB)** para garantir estabilidade, distribuir o tráfego e realizar deploys sem downtime.
+- O banco de dados **não pode ser apagado.**
+- Inclui um **load balancer** para garantir estabilidade e distribuir o tráfego de forma eficiente.
 - O deploy exige **aprovação manual** via GitHub Environments antes de ser executado.
-
+ 
 #### 1.4.2 Staging
-
+ 
 - Usado pela equipe de desenvolvimento para testes de funcionalidades e validações pelo PO.
 - O ambiente é **resetado a cada nova release**, mantendo sempre um estado limpo para homologações.
-- Deploy automático a cada push na branch `release`, sem aprovação manual.
-
+ 
 ### 1.5 Diagrama da Arquitetura
 
-```
-Desenvolvedor faz push para branch feature/x
-│
-▼
-GitHub Actions detecta evento (on: push / pull_request)
-│
-├─── Job: build + testes automatizados
-│
-├─── Pull Request → Code Review (gate manual)
-│
-├─── Merge → release ──► Job: deploy-staging
-│                │
-│           OIDC Auth → AWS assume-role (sem credencial fixa)
-│                │
-│           SSM → EC2 Staging (subnet privada)
-│           git pull + pm2 restart + health check
-│           └── PO/cliente valida aqui
-│
-└─── Merge → main ────► Job: deploy-prod (aguarda aprovação)
-                   │
-              OIDC Auth
-                   │
-              ALB deregister instance
-              SSM → EC2 Produção
-              git pull + pm2 restart
-              ALB register + health check
-              CloudWatch log + SNS alert
-                   │
-              Usuários acessam via ALB → EC2 Prod
-```
+<img width="1408" height="768" alt="image" src="https://github.com/user-attachments/assets/911c5500-b603-4924-989a-3035dff998f5" />
 
+ 
+### 1.6 Teste de Carga e Teste de Estresse
+ 
+Os testes de carga e estresse não foram realizados durante este ciclo de desenvolvimento. Eles estão previstos para uma etapa futura, quando a aplicação estiver em um estágio mais avançado de maturidade e com infraestrutura de produção estabilizada.
+ 
 ---
-
+ 
 ## 2. Deploy Automático
-
-O processo de deploy é totalmente automatizado por meio de um workflow configurado no **GitHub Actions**, utilizando **autenticação OIDC com IAM Roles temporárias** para acesso seguro à AWS — sem nenhuma credencial fixa armazenada no repositório.
-
+ 
+O processo de deploy é totalmente automatizado por meio de um workflow configurado no **GitHub Actions**, utilizando **self-hosted runners instalados nos próprios servidores on-premise**.
 O workflow cuida tanto do deploy em **staging** quanto em **produção**, de acordo com a branch afetada.
-
+ 
 ### 2.1 Política de Deploy
-
-- **Push na branch `release` → Deploy em Staging** (automático)
-- **Push na branch `main` → Deploy em Produção** (requer aprovação manual via GitHub Environments)
-
-### 2.2 Passo a Passo do Workflow
-
-1. Configuração do arquivo **`.github/workflows/deploy.yml`** no repositório.
-2. Criação do **Identity Provider OIDC** na AWS apontando para `token.actions.githubusercontent.com`.
-3. Criação das **IAM Roles** com permissões mínimas para staging e produção (least privilege).
-4. Definição dos **GitHub Secrets** no repositório (ARNs das roles, IDs das instâncias, ARN do target group).
-5. Realização de push para as branches **`main`** ou **`release`**.
-6. Autenticação com a **AWS via OIDC** — o runner assume uma IAM Role temporária, sem `AWS_ACCESS_KEY`.
-7. Execução dos comandos na instância EC2 via **SSM Session Manager** (sem abrir porta 22).
-8. Para produção: **ALB desregistra a instância** antes da atualização do código.
-9. Atualização do código na instância com `git pull` e reinicialização via `pm2`.
-10. Para produção: **ALB re-registra a instância** e aguarda o health check passar.
-11. Execução do **smoke test** para confirmar que a aplicação está respondendo.
-12. Toda execução fica registrada automaticamente no **CloudWatch** e no **CloudTrail**.
-
-### 2.3 Workflow Completo
-
-```yaml
-# .github/workflows/deploy.yml
-name: CI/CD Pipeline — aplicação
-
-on:
-  push:
-    branches: [develop, release, main]
-  pull_request:
-    branches: [main, release]
-
-jobs:
-  build-test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-      - run: npm ci
-      - run: npm test -- --coverage
-
-  deploy-staging:
-    needs: build-test
-    if: github.ref == 'refs/heads/release'
-    runs-on: ubuntu-latest
-    environment: staging
-    permissions:
-      id-token: write  # OIDC — sem credencial fixa
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-      - name: Configure AWS via OIDC
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: ${{ secrets.AWS_ROLE_STAGING }}
-          aws-region: us-east-1
-      - name: Deploy no EC2 Staging via SSM
-        run: |
-          aws ssm send-command \
-            --instance-ids ${{ secrets.EC2_STAGING_ID }} \
-            --document-name 'AWS-RunShellScript' \
-            --parameters 'commands=["cd /app && git pull origin release && pm2 restart all"]'
-      - name: Health Check
-        run: curl -f https://staging.aplicacao.app/health
-
-  deploy-prod:
-    needs: build-test
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    environment: production  # requer aprovação manual no GitHub
-    permissions:
-      id-token: write
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-      - name: Configure AWS via OIDC
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: ${{ secrets.AWS_ROLE_PROD }}
-          aws-region: us-east-1
-      - name: Rolling deploy via ALB
-        run: |
-          aws elbv2 deregister-targets --target-group-arn ${{ secrets.TG_ARN }} \
-            --targets Id=${{ secrets.EC2_PROD_ID }}
-          aws ssm send-command \
-            --instance-ids ${{ secrets.EC2_PROD_ID }} \
-            --document-name 'AWS-RunShellScript' \
-            --parameters 'commands=["cd /app && git pull origin main && pm2 restart all --update-env"]'
-          aws elbv2 register-targets --target-group-arn ${{ secrets.TG_ARN }} \
-            --targets Id=${{ secrets.EC2_PROD_ID }}
-          aws elbv2 wait target-in-service --target-group-arn ${{ secrets.TG_ARN }} \
-            --targets Id=${{ secrets.EC2_PROD_ID }}
-      - name: Smoke test
-        run: curl -f https://aplicacao.app/health
-```
+ 
+- Push na branch `release` → **Deploy em Staging** (automático)
+- Push na branch `main` → **Deploy em Produção** (requer aprovação manual via GitHub Environments)
+ 
