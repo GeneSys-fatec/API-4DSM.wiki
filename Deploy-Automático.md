@@ -54,7 +54,7 @@ A máquina foi dividida em dois ambientes isolados: **Produção** e **Staging**
  
 ### 1.5 Diagrama da Arquitetura
 
-<img width="1408" height="768" alt="image" src="https://github.com/user-attachments/assets/911c5500-b603-4924-989a-3035dff998f5" />
+<img width="1200" height="600" alt="image" src="https://github.com/user-attachments/assets/911c5500-b603-4924-989a-3035dff998f5" />
 
  
 ### 1.6 Teste de Carga e Teste de Estresse
