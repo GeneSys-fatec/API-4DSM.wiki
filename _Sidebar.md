@@ -22,3 +22,4 @@
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Testes-Unitários'>Testes Unitários</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Testes-de-Integração'>Testes de Integração</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Deploy-Automático'>Deploy Automático</a>
+- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Integração-Contínua-(CI)'>Integração Contínua (CI)</a>
