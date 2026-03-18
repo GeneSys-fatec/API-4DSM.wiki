@@ -8,13 +8,14 @@ Toda a infraestrutura é orquestrada via **GitHub Actions com self-hosted runner
 ### 1.1 Carga Esperada e Escalabilidade
  
 O sistema foi projetado para suportar a carga combinada de três perfis de uso simultâneo:
-
+ 
 - Usuários administradores acessando o painel de monitoramento e gerenciamento
 - Usuários comuns acessando o site para visualização das informações e status do sistema
 - Estações de monitoramento enviando dados continuamente para processamento e geração de alertas
-
+ 
 O volume de alertas gerados é diretamente proporcional ao número de estações conectadas e às regras configuradas — em cenários críticos, múltiplos alertas podem ser disparados simultaneamente para todos os usuários cadastrados.
 A capacidade máxima suportada pela infraestrutura atual não foi mensurada formalmente, pois os testes de carga e estresse estão previstos para uma etapa futura do projeto. A arquitetura foi dimensionada com margem de segurança para a demanda esperada no estágio atual, podendo escalar verticalmente ou horizontalmente conforme o número de estações, usuários e volume de alertas cresça ao longo do projeto.
+ 
 ### 1.2 Custos
  
 Os custos estimados da infraestrutura são:
@@ -44,7 +45,6 @@ A máquina foi dividida em dois ambientes isolados: **Produção** e **Staging**
  
 - Utilizado pelos usuários finais.
 - O banco de dados **não pode ser apagado.**
-- Inclui um **load balancer** para garantir estabilidade e distribuir o tráfego de forma eficiente.
 - O deploy exige **aprovação manual** via GitHub Environments antes de ser executado.
  
 #### 1.4.2 Staging
@@ -53,13 +53,37 @@ A máquina foi dividida em dois ambientes isolados: **Produção** e **Staging**
 - O ambiente é **resetado a cada nova release**, mantendo sempre um estado limpo para homologações.
  
 ### 1.5 Diagrama da Arquitetura
-
+ 
 <img width="1200" height="600" alt="image" src="https://github.com/user-attachments/assets/911c5500-b603-4924-989a-3035dff998f5" />
-
  
 ### 1.6 Teste de Carga e Teste de Estresse
  
 Os testes de carga e estresse não foram realizados durante este ciclo de desenvolvimento. Eles estão previstos para uma etapa futura, quando a aplicação estiver em um estágio mais avançado de maturidade e com infraestrutura de produção estabilizada.
+ 
+### 1.7 Requisitos de Servidor por Componente
+ 
+Os requisitos abaixo foram estimados com base no padrão de **1 insert por estação a cada 5 minutos** e na carga simultânea dos perfis descritos na seção 1.1.
+ 
+| Componente           | RAM Mínima | RAM Recomendada | Armazenamento | Sistema Operacional     |
+|----------------------|------------|-----------------|---------------|-------------------------|
+| Receptor MQTT        | 2 GB       | 4 GB            | 20 GB SSD     | Ubuntu Server 22.04 LTS |
+| MongoDB              | 4 GB       | 8 GB            | 50 GB SSD     | Ubuntu Server 22.04 LTS |
+| Processador de Dados | 4 GB       | 8 GB            | 20 GB SSD     | Ubuntu Server 22.04 LTS |
+| PostgreSQL           | 4 GB       | 8 GB            | 100 GB SSD    | Ubuntu Server 22.04 LTS |
+| Backend API          | 2 GB       | 4 GB            | 20 GB SSD     | Ubuntu Server 22.04 LTS |
+| Frontend (Nginx)     | 1 GB       | 2 GB            | 20 GB SSD     | Ubuntu Server 22.04 LTS |
+| **TOTAL**            | **17 GB**  | **34 GB**       | **230 GB SSD**| —                       |
+ 
+> Em implantação com máquina única (Produção + Staging), recomenda-se ao menos **34 GB de RAM** e **256 GB de SSD NVMe**. O PostgreSQL é o componente mais crítico em armazenamento, pois seus dados históricos nunca são apagados em produção.
+ 
+#### Vantagens e Desvantagens por Requisito
+ 
+| Requisito         |  Com o requisito atendido                                      |  Sem o requisito                                                  |
+|-------------------|------------------------------------------------------------------|---------------------------------------------------------------------|
+| **RAM adequada**  | Processos operam sem swapping; suportam picos de carga          | Swapping degrada todos os serviços; risco de OOM em picos de alerta |
+| **SSD**           | Baixa latência de I/O para MongoDB, PostgreSQL e logs           | HDD causa gargalo severo em workloads mistos de leitura e escrita   |
+| **100 GB+ (PG)**  | Acomoda crescimento histórico de medições por anos              | Disco cheio corrompe transações em andamento (perda de dados)       |
+| **Ubuntu LTS**    | Suporte oficial a pacotes do MongoDB, PostgreSQL e Node.js      | Incompatibilidade de drivers e ausência de patches de segurança     |
  
 ---
  
@@ -72,4 +96,3 @@ O workflow cuida tanto do deploy em **staging** quanto em **produção**, de aco
  
 - Push na branch `release` → **Deploy em Staging** (automático)
 - Push na branch `main` → **Deploy em Produção** (requer aprovação manual via GitHub Environments)
- 
