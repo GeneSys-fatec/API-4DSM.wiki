@@ -1,10 +1,10 @@
-# ⛅ Bem-vindo à documentação do projeto ClimaSense!
+# Bem-vindo à documentação do projeto ClimaSense!
 
 O ClimaSense é um sistema completo de monitoramento meteorológico desenvolvido em parceria com a Tecsus para Órgãos Públicos.
 
 <br>
 
-## 🧩 Problema
+### O Problema
 
 A empresa Tecsus pretende expandir suas soluções de IoT para monitoramento ambiental utilizando estações meteorológicas de baixo custo. Entretanto, os dados coletados por essas estações precisam ser recebidos, armazenados, processados e apresentados de forma organizada para que possam gerar informações úteis.
 
@@ -12,17 +12,17 @@ Atualmente, há a necessidade de um sistema que centralize esses dados meteorol�
 
 <br>
 
-## 💡 Solução
+### Nossa Solução
 
-Desenvolver um Sistema de Coleta de Dados de Estações Meteorológicas, capaz de integrar sensores instalados em estações meteorológicas com uma plataforma web.
+Para isso, a nossa solução foi desenvolver um Sistema de Coleta de Dados de Estações Meteorológicas, capaz de integrar sensores instalados em estações meteorológicas com uma plataforma web.
 
 Esse sistema permitirá coletar automaticamente os dados ambientais, armazená-los em banco de dados e apresentá-los por meio de dashboards, relatórios e alertas climáticos. Dessa forma, instituições públicas poderão monitorar condições climáticas em tempo real, identificar riscos e apoiar a tomada de decisões relacionadas à gestão ambiental e prevenção de desastres.
 
 <br>
 
-## 🔸 Principais Funcionalidades
+### Principais Funcionalidades do Sistema:
 
-- Integração com **datalogger** e **estação meteorológica física** para registro e envio de dados ambientais.
+- **Datalogger** e **estação meteorológica física** para registro e envio de dados ambientais.
 - **Coleta automatizada de dados meteorológicos** enviados por sensores instalados em estações meteorológicas.
 - **Armazenamento e processamento dos dados ambientais** em um sistema centralizado.
 - **Cadastro e gerenciamento** de estações meteorológicas, parâmetros climáticos, alertas e usuários (CRUD).
@@ -34,7 +34,7 @@ Esse sistema permitirá coletar automaticamente os dados ambientais, armazená-l
 
 <br>
 
-## 📚 Navegue pela Documentação
+## 📚 Navegue pela Documentação 
 
 ### 📦 Produto
 Entenda mais sobre o produto, o que a equipe GeneSys fez e como funciona:
