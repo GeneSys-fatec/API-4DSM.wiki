@@ -52,6 +52,8 @@ O **receptor de dados** continua responsável pela ingestão e armazenamento no 
 
 ---
 
+<br>
+
 ## Decisão Adotada
 Para o desenvolvimento do sistema, foi adotada a Arquitetura Mínimo Aceitável (3 máquinas). Essa escolha foi embasada na avaliação dos requisitos funcionais e não funcionais do projeto, confirmando que todos eles são plenamente atendidos por essa configuração. Dentre as justificativas técnicas de escolha estão:
 
