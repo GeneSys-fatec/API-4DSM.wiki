@@ -1,14 +1,9 @@
-# Arquitetura do Sistema
-
 Análise comparativa das arquiteturas para o sistema de coleta de dados de estações meteorológicas, incluindo a justificativa da decisão adotada.
-
-<br>
 
 ## Arquitetura Recomendada
 A arquitetura recomendada distribui os componentes em cinco máquinas distintas (quadrados em azul), promovendo maior separação de responsabilidades e melhor aproveitamento de recursos. <br>
-Os dados são enviados pelas estações (ESP32) para um **Receptor de Dados**, que realiza a ingestão e armazena os dados brutos em um **banco NoSQL (MongoDB)**. <br>
-O **Backend**, integrado ao **Processador de Dados**, realiza a validação, transformação e persistência das informações no **banco relacional (PostgreSQL)**. <br>
-O **Frontend** consome a API do backend para exibir dashboards e relatórios ao usuário.
+Os dados são enviados pelas estações (ESP32) para um **receptor de dados**, que realiza a ingestão e armazena os dados brutos em um **banco NoSQL (MongoDB)** → o **backend**, integrado ao **processador de dados**, realiza a validação, transformação e persistência das informações no **banco relacional (PostgreSQL)**  → o **frontend** consome a API do backend para exibir dashboards e relatórios ao usuário. 
+
 ![Arquitetura do Projeto Recomendado jpg](https://github.com/user-attachments/assets/cd74d5b2-1562-4b9d-8d3f-1822d57ff083)
 
 **Vantagens**
@@ -24,12 +19,11 @@ O **Frontend** consome a API do backend para exibir dashboards e relatórios ao 
 - **Maior complexidade operacional**: deploy, monitoramento e gerenciamento mais difíceis.
 - **Comunicação mais complexa entre serviços**: mais pontos de falha e latência de rede.
 
-<br>
+
 
 ## Arquitetura Mínimo Aceitável
 A arquitetura mínima aceitável reduz a quantidade de máquinas ao consolidar serviços, mantendo apenas os componentes essenciais. <br>
-O **Receptor de Dados** continua responsável pela ingestão e armazenamento no **MongoDB**. <br>
-O **Backend** e o **Processador de Dados** são unificados, centralizando a lógica de negócio, processamento e exposição da API. O **Frontend** é hospedado na mesma máquina que o backend, reduzindo a necessidade de infraestrutura adicional.
+O **receptor de dados** continua responsável pela ingestão e armazenamento no **MongoDB** → o **backend** e o **processador de dados** são unificados, centralizando a lógica de negócio, processamento e exposição da API → o **frontend** é hospedado na mesma máquina que o backend, reduzindo a necessidade de infraestrutura adicional.
 ![Arquitetura do Projeto Mínimo Aceitável jpg](https://github.com/user-attachments/assets/ea2c6d88-1848-46db-ae60-40fafbe73a78)
 
 **Vantagens**
