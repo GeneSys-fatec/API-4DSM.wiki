@@ -20,5 +20,5 @@
 | **RNF02** | **Documentação de APIs**: Todas as rotas da API devem ser documentadas com descrição do endpoint, método HTTP, parâmetros aceitos, formato do corpo da requisição e exemplos de resposta, preferencialmente em formato OpenAPI/Swagger. |
 | **RNF03** | **Pipeline de Integração Contínua (CI)**: O repositório deve conter um pipeline de CI que execute automaticamente testes e verificações de qualidade de código a cada push ou pull request, impedindo a integração de código que não passe nas validações definidas. |
 | **RNF04** | **Deploy Automatizado**: Implementação de processo de deploy automatizado adaptado às necessidades de órgãos públicos, garantindo eficiência, escalabilidade e conformidade com padrões e infraestruturas governamentais. |
- 
-<br>
+
+---
