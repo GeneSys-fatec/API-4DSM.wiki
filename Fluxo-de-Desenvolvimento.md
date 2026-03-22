@@ -21,16 +21,17 @@ O projeto utiliza Git Flow com 3 branches principais:
 
 **Formato**:
 ```bash
-GEN-[ID] 
+GEN-[ID]-descricao
 ```
 
 **Componentes**:
 - `GEN`: Prefixo padrão para identificação de tarefas.
 - `[ID]`: Número identificador único da tarefa no Jira.
+- `descricao`: Descrição da funcionalidade que está sendo implementada.
 
 **Exemplo**:
 ```bash
-GEN-001 
+GEN-001-desenvolve-api-de-gerenciamento-de-estacoes-meteorologicas
 ```
 
 **Criação da Branch**:
@@ -38,7 +39,7 @@ GEN-001
 # Criar a branch a partir da develop atualizada!
 git checkout develop
 git pull origin develop
-git checkout -b GEN-001
+git checkout -b GEN-001-descricao
 ```
 
 <br>
@@ -92,11 +93,6 @@ Lista objetiva das principais alterações realizadas no código.
 # Como testar:
 Descreve o passo a passo para validar a implementação.
 
-# Casos específicos de teste:
-Apresenta cenários adicionais ou situações especiais que devem ser testadas.
-    
-# Checklist 
-Lista de verificação utilizada antes de aprovar o Pull Request.
 ```
 
 **Exemplo**:
@@ -117,15 +113,6 @@ Implementação da funcionalidade de geração de relatórios estatísticos com 
 2. Acesse `GET /api/relatorios/temperatura?periodo=30dias`.
 3. Verifique se os dados estatísticos são retornados.
 
-# Casos específicos de teste:
-- Período inválido: testar parâmetros incorretos.
-- Sem dados no período: verificar resposta vazia.
-
-# Checklist
-- [ ] Código revisado
-- [ ] Testes unitários criados
-- [ ] Documentação atualizada
-- [ ] Build passando no CI/CD
 ```
 
 <br>
@@ -148,12 +135,12 @@ git pull origin develop
 
 4. Cria a branch da tarefa seguindo o padrão:
 ```bash
-git checkout -b GEN-[ID]
+git checkout -b GEN-[ID]-descricao
 ```
 
 Exemplo:
 ```bash
-git checkout -b GEN-001
+git checkout -b GEN-001-desenvolve-api-de-gerenciamento-de-estacoes-meteorologicas
 ```
 ---
 
@@ -177,12 +164,7 @@ git push origin GEN-[ID]
 
 ### 4️⃣ Criação do Pull Request
 9. O Desenvolvedor A cria um **Pull Request (PR) da branch da tarefa para a branch** `develop`.
-10. O PR deve seguir o **template de Pull Request**, contendo:
-- Contexto
-- O que foi feito
-- Como testar
-- Casos específicos de teste
-- Checklist
+10. O PR deve seguir o **template de Pull Request**, contendo: contexto, o que foi feito e como testar.
 11. A tarefa no Jira é alterada para _Em revisão_.
 
 ---
@@ -247,7 +229,7 @@ A branch master representa a versão estável de produção do sistema.
 
 ---
 
-### 📊 Resumo do Fluxo
+### Resumo do Fluxo
 
 1. Desenvolvedor pega tarefa no Jira;
 2. Cria branch da tarefa a partir da develop;
@@ -268,7 +250,7 @@ A branch master representa a versão estável de produção do sistema.
 ## 5. Boas Práticas
 
 ### Organização do Git
-- ❌ Proibido push direto na master.
+- Proibido push direto na master.
 - Cada tarefa deve:
   - Ter uma branch própria.
   - Usar o ID da task do Jira no nome da branch.
@@ -276,7 +258,7 @@ A branch master representa a versão estável de produção do sistema.
   - Devem ser revisados no mesmo dia útil.
 - Commits:
   - Mensagens claras e padronizadas (feat:, fix:, docs:).
-- 🔐 Segurança:
+- Segurança:
   - Proibido versionar ou compartilhar credenciais, chaves ou arquivos .env.
 
 ### Testes e Validação
