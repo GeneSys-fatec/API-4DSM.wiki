@@ -19,7 +19,7 @@ Os dados são enviados pelas estações (ESP32) para um **receptor de dados**, q
 - **Maior complexidade operacional**: deploy, monitoramento e gerenciamento mais difíceis.
 - **Comunicação mais complexa entre serviços**: mais pontos de falha e latência de rede.
 
-
+<br>
 
 ## Arquitetura Mínimo Aceitável
 A arquitetura mínima aceitável reduz a quantidade de máquinas ao consolidar serviços, mantendo apenas os componentes essenciais. <br>
