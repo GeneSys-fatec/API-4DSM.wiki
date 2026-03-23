@@ -1,0 +1,53 @@
+<h1 align="center">Sprint 1: 16/03/2026 - 05/04/2026</h1>
+
+O projeto baseia-se no desenvolvimento de um sistema de coleta de dados de estações meteorológicas.
+Esse sistema permitirá coletar automaticamente os dados ambientais, armazená-los em banco de dados e apresentá-los por meio de dashboards, relatórios e alertas climáticos para o público. Dessa forma, instituições públicas poderão monitorar condições climáticas em tempo real, identificar riscos e apoiar a tomada de decisões relacionadas à gestão ambiental e prevenção de desastres.
+
+Tendo em mente o MVP, a primeira sprint se deu com a elaboração da Arquitetura do Sistema, a Modelagem de Dados e recursos para cadastrar, visualizar, editar e deletar (CRUD) estações, parâmetros, alertas e usuários.
+
+<br>
+
+## 🎯 Objetivos da Sprint
+O principal objetivo para essa primeira sprint era desenvolver o CRUD completo das entidades, tanto o front-end quanto o back-end.
+
+- **RF:** O sistema deve oferecer operações completas de criação, leitura, atualização e exclusão (CRUD) para estações, parâmetros meteorológicos, alertas e usuários.
+
+<br>
+
+### Backlog da Sprint
+
+| ID  | Prioridade | User Story | Sprint | Story Points |
+|-----|------------|------------|--------|--------------|
+| US1 | Alta | Eu como administrador, desejo realizar login na área administrativa do sistema, para acessar e gerenciar as funcionalidades administrativas da plataforma, garantindo que apenas usuários autorizados possam realizar alterações no sistema. | 1 | 13 |
+| US2 | Alta | Eu como administrador, desejo cadastrar estações meteorológicas, para registrar os locais de coleta de dados climáticos. | 1 | 8 |
+| US3 | Alta | Eu como administrador, desejo configurar parâmetros meteorológicos e seus limites, para definir quais variáveis ambientais serão monitoradas e identificar condições climáticas de risco. | 1 | 8 |
+| US4 | Alta | Eu como administrador, desejo cadastrar novos administradores no sistema para permitir que outros usuários autorizados possam gerenciar a plataforma. | 1 | 8 |
+
+<br>
+
+### Arquitetura do Sistema
+![Arquitetura do Projeto Mínimo Aceitável jpg](https://github.com/user-attachments/assets/fc40e3b7-ac7d-43c7-b6b9-b7d019a7962b)
+
+<br>
+
+### Modelagem de Dados
+
+<br>
+
+## ☑️ Entrega
+
+Veja a entrega da primeira sprint a seguir:
+
+<a href=''>Vídeo do Projeto</a>
+
+<br>
+
+## 📈 Métricas do Time
+
+O acompanhamento de atividades, se encontra na imagem adiante, que contém o gráfico Burndown gerado pela equipe, onde o eixo X são os dias trabalhados na sprint e os valores do eixo Y representam as entregas e esforços realizados com o passar do tempo, incluindo as atividades desenvolvidas e seus responsáveis.
+
+<br>
+
+<div align="center">
+    
+</div>
