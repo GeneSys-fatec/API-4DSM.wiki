@@ -62,23 +62,64 @@ Os testes de carga e estresse não foram realizados durante este ciclo de desenv
  
 ### 1.7 Requisitos de Servidor por Componente
  
-Os requisitos abaixo foram estimados com base no padrão de **1 insert por estação a cada 5 minutos** e na carga simultânea dos perfis descritos na seção 1.1.
+Os requisitos abaixo foram estimados com base no padrão de **1 insert por estação a cada 5 minutos** e na carga simultânea dos perfis descritos na seção 1.1. O Front-end não é contabilizado por ser servido como arquivos estáticos, sem requisito de servidor dedicado.
  
-| Componente           | RAM Mínima | RAM Recomendada | Armazenamento | Sistema Operacional     |
-|----------------------|------------|-----------------|---------------|-------------------------|
-| Receptor MQTT        | 2 GB       | 4 GB            | 20 GB SSD     | Ubuntu Server 22.04 LTS |
-| MongoDB              | 4 GB       | 8 GB            | 50 GB SSD     | Ubuntu Server 22.04 LTS |
-| Processador de Dados | 4 GB       | 8 GB            | 20 GB SSD     | Ubuntu Server 22.04 LTS |
-| PostgreSQL           | 4 GB       | 8 GB            | 100 GB SSD    | Ubuntu Server 22.04 LTS |
-| Backend API          | 2 GB       | 4 GB            | 20 GB SSD     | Ubuntu Server 22.04 LTS |
-| Frontend (Nginx)     | 1 GB       | 2 GB            | 20 GB SSD     | Ubuntu Server 22.04 LTS |
-| **TOTAL**            | **17 GB**  | **34 GB**       | **230 GB SSD**| —                       |
+#### 1.7.1 Mínimo Aceitável — 3 Máquinas
  
-> Em implantação com máquina única (Produção + Staging), recomenda-se ao menos **34 GB de RAM** e **256 GB de SSD NVMe**. O PostgreSQL é o componente mais crítico em armazenamento, pois seus dados históricos nunca são apagados em produção.
+Componentes agrupados por responsabilidade em três servidores, equilibrando custo e isolamento.
+ 
+**Máquina 1 — Receptor de Dados + MongoDB**
+ 
+| Componente    | RAM      | Armazenamento | Sistema Operacional     |
+|---------------|----------|---------------|-------------------------|
+| Receptor MQTT | 2 GB     | 20 GB SSD     | Ubuntu Server 22.04 LTS |
+| MongoDB       | 4 GB     | 50 GB SSD     | Ubuntu Server 22.04 LTS |
+| **Total**     | **6 GB** | **70 GB SSD** | —                       |
+ 
+**Máquina 2 — Processador de Dados + Back-end + PostgreSQL**
+ 
+| Componente           | RAM       | Armazenamento  | Sistema Operacional     |
+|----------------------|-----------|----------------|-------------------------|
+| Processador de Dados | 4 GB      | 20 GB SSD      | Ubuntu Server 22.04 LTS |
+| Back-end API         | 2 GB      | 20 GB SSD      | Ubuntu Server 22.04 LTS |
+| PostgreSQL           | 4 GB      | 100 GB SSD     | Ubuntu Server 22.04 LTS |
+| **Total**            | **10 GB** | **140 GB SSD** | —                       |
+ 
+**Máquina 3 — Front-end**
+ 
+| Componente   | RAM      | Armazenamento | Sistema Operacional     |
+|--------------|----------|---------------|-------------------------|
+| Front-end    | 1 GB     | 20 GB SSD     | Ubuntu Server 22.04 LTS |
+| **Total**    | **1 GB** | **20 GB SSD** | —                       |
+ 
+#### 1.7.2 Recomendado — 1 Máquina por Componente
+ 
+Cada componente em sua própria máquina, com isolamento total de falhas e recursos dedicados.
+ 
+| Máquina | Componente           | RAM       | Armazenamento  | Sistema Operacional     |
+|---------|----------------------|-----------|----------------|-------------------------|
+| 1       | Receptor MQTT        | 4 GB      | 20 GB SSD      | Ubuntu Server 22.04 LTS |
+| 2       | MongoDB              | 8 GB      | 50 GB SSD      | Ubuntu Server 22.04 LTS |
+| 3       | Processador de Dados | 8 GB      | 20 GB SSD      | Ubuntu Server 22.04 LTS |
+| 4       | PostgreSQL           | 8 GB      | 100 GB SSD     | Ubuntu Server 22.04 LTS |
+| 5       | Back-end API         | 4 GB      | 20 GB SSD      | Ubuntu Server 22.04 LTS |
+| 6       | Front-end            | 2 GB      | 20 GB SSD      | Ubuntu Server 22.04 LTS |
+| —       | **Total**            | **34 GB** | **230 GB SSD** | —                       |
+ 
+#### 1.7.3 Comparativo
+ 
+| Critério              | Mínimo Aceitável (3 máquinas)                       | Recomendado (6 máquinas)                            |
+|-----------------------|-----------------------------------------------------|-----------------------------------------------------|
+| **RAM total**         | 17 GB                                               | 34 GB                                               |
+| **Armazenamento**     | 230 GB SSD                                          | 230 GB SSD                                          |
+| **Isolamento**        | Falha na Máquina 2 derruba processador e back-end   | Falha em qualquer máquina não afeta as demais       |
+| **Concorrência**      | Processador e back-end competem por CPU e RAM       | Recursos dedicados por componente                   |
+| **Custo de hardware** | Menor (3 servidores)                                | Maior (6 servidores)                                |
+| **Manutenção**        | Mais acoplada — deploy afeta múltiplos serviços     | Mais simples — escopo isolado por máquina           |
  
 #### Vantagens e Desvantagens por Requisito
  
-| Requisito         |  Com o requisito atendido                                      |  Sem o requisito                                                  |
+| Requisito         | ✅ Com o requisito atendido                                      | ❌ Sem o requisito                                                  |
 |-------------------|------------------------------------------------------------------|---------------------------------------------------------------------|
 | **RAM adequada**  | Processos operam sem swapping; suportam picos de carga          | Swapping degrada todos os serviços; risco de OOM em picos de alerta |
 | **SSD**           | Baixa latência de I/O para MongoDB, PostgreSQL e logs           | HDD causa gargalo severo em workloads mistos de leitura e escrita   |
@@ -96,3 +137,4 @@ O workflow cuida tanto do deploy em **staging** quanto em **produção**, de aco
  
 - Push na branch `release` → **Deploy em Staging** (automático)
 - Push na branch `main` → **Deploy em Produção** (requer aprovação manual via GitHub Environments)
+ 
