@@ -76,21 +76,21 @@ Componentes agrupados por responsabilidade em três servidores, equilibrando cus
 | MongoDB       | 4 GB     | 50 GB SSD     | Ubuntu Server 22.04 LTS |
 | **Total**     | **6 GB** | **70 GB SSD** | —                       |
  
-**Máquina 2 — Processador de Dados + Back-end + PostgreSQL**
+**Máquina 2 — Processador de Dados + Back-end + Front-end**
  
 | Componente           | RAM       | Armazenamento  | Sistema Operacional     |
 |----------------------|-----------|----------------|-------------------------|
 | Processador de Dados | 4 GB      | 20 GB SSD      | Ubuntu Server 22.04 LTS |
 | Back-end API         | 2 GB      | 20 GB SSD      | Ubuntu Server 22.04 LTS |
-| PostgreSQL           | 4 GB      | 100 GB SSD     | Ubuntu Server 22.04 LTS |
-| **Total**            | **10 GB** | **140 GB SSD** | —                       |
+| Front-end            | 2 GB      | 20 GB SSD     | Ubuntu Server 22.04 LTS |
+| **Total**            | **8 GB** | **60 GB SSD** | —                       |
  
-**Máquina 3 — Front-end**
+**Máquina 3 — PostgreSQL**
  
 | Componente   | RAM      | Armazenamento | Sistema Operacional     |
 |--------------|----------|---------------|-------------------------|
-| Front-end    | 1 GB     | 20 GB SSD     | Ubuntu Server 22.04 LTS |
-| **Total**    | **1 GB** | **20 GB SSD** | —                       |
+|  PostgreSQL  | 4 GB     | 100 GB SSD     | Ubuntu Server 22.04 LTS |
+| **Total**    | **4 GB** | **100 GB SSD** | —                       |
  
 #### 1.7.2 Recomendado — 1 Máquina por Componente
  
@@ -110,7 +110,7 @@ Cada componente em sua própria máquina, com isolamento total de falhas e recur
  
 | Critério              | Mínimo Aceitável (3 máquinas)                       | Recomendado (6 máquinas)                            |
 |-----------------------|-----------------------------------------------------|-----------------------------------------------------|
-| **RAM total**         | 17 GB                                               | 34 GB                                               |
+| **RAM total**         | 18 GB                                               | 34 GB                                               |
 | **Armazenamento**     | 230 GB SSD                                          | 230 GB SSD                                          |
 | **Isolamento**        | Falha na Máquina 2 derruba processador e back-end   | Falha em qualquer máquina não afeta as demais       |
 | **Concorrência**      | Processador e back-end competem por CPU e RAM       | Recursos dedicados por componente                   |
@@ -119,7 +119,7 @@ Cada componente em sua própria máquina, com isolamento total de falhas e recur
  
 #### Vantagens e Desvantagens por Requisito
  
-| Requisito         | ✅ Com o requisito atendido                                      | ❌ Sem o requisito                                                  |
+| Requisito         |  Com o requisito atendido                                      |  Sem o requisito                                                  |
 |-------------------|------------------------------------------------------------------|---------------------------------------------------------------------|
 | **RAM adequada**  | Processos operam sem swapping; suportam picos de carga          | Swapping degrada todos os serviços; risco de OOM em picos de alerta |
 | **SSD**           | Baixa latência de I/O para MongoDB, PostgreSQL e logs           | HDD causa gargalo severo em workloads mistos de leitura e escrita   |
