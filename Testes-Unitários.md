@@ -10,7 +10,8 @@ No contexto da nossa arquitetura de microsserviços, englobamos tanto o ecossist
 * **Casos de Uso / Services:** A lógica de negócio pura da aplicação.
 * **Controllers:** O tratamento de requisições e respostas.
 * **Métodos de Classe e Funções Anônimas:** Algoritmos de cálculo, formatação de dados, conversões de payload (estruturação dos dados brutos vindos da ESP32) e validações customizadas.
-* 
+
+
 ## 3. Ferramentas e Padrões de Escrita
 
 Devido à natureza poliglota do sistema, adotamos ferramentas nativas e consolidadas para cada ecossistema, mantendo a mesma filosofia de qualidade.
