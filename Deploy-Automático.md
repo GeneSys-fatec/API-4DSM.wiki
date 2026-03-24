@@ -62,9 +62,24 @@ Os testes de carga e estresse não foram realizados durante este ciclo de desenv
  
 ### 1.7 Requisitos de Servidor por Componente
  
-Os requisitos abaixo foram estimados com base no padrão de **1 insert por estação a cada 5 minutos** e na carga simultânea dos perfis descritos na seção 1.1. O Front-end não é contabilizado por ser servido como arquivos estáticos, sem requisito de servidor dedicado.
+Os requisitos abaixo foram estimados com base no padrão de **1 insert por estação a cada 5 minutos**, **até 5 parâmetros por insert**, **50–200 usuários simultâneos** no dashboard e **1 ano de retenção de dados**.
  
-#### 1.7.1 Mínimo Aceitável — 3 Máquinas
+#### 1.7.1 Capacidade por Faixa de Estações
+ 
+A tabela abaixo indica, para cada faixa de estações, o volume de dados gerado no PostgreSQL ao fim de 1 ano e quais componentes podem ou não compartilhar a mesma máquina.
+ 
+| Faixa de estações | Registros/ano (PG) | Tamanho estimado (PG) | Podem compartilhar máquina | Devem ter máquina própria |
+|-------------------|--------------------|-----------------------|----------------------------|---------------------------|
+| **Até 20**        | ~5 M               | ~2 GB                 | Tudo junto é viável        | —                         |
+| **20–50**         | ~7–13 M            | ~3–5 GB               | Receptor + MongoDB / Processador + Backend + Frontend | PostgreSQL começa a se beneficiar de isolamento |
+| **50–150**        | ~13–40 M           | ~5–15 GB              | Receptor + MongoDB / Backend + Frontend | Processador e PostgreSQL isolados |
+| **150–300**       | ~40–78 M           | ~15–30 GB             | Receptor + MongoDB / Backend + Frontend | Processador e PostgreSQL obrigatoriamente isolados |
+| **300–500**       | ~78–130 M          | ~30–50 GB             | Receptor + MongoDB         | Todos os demais em máquinas próprias |
+| **500+**          | ~130 M+            | ~50 GB+               | —                          | Todos isolados; Receptor pode precisar escalar horizontalmente |
+ 
+> **Regras gerais:** Receptor e MongoDB podem sempre compartilhar máquina — comunicação local sem latência de rede. PostgreSQL nunca deve compartilhar com o Processador acima de 150 estações — ambos são intensivos em I/O simultaneamente. Backend e Frontend podem compartilhar até ~300 estações sem impacto relevante.
+ 
+#### 1.7.2 Mínimo Aceitável — 3 Máquinas
  
 Componentes agrupados por responsabilidade em três servidores, equilibrando custo e isolamento.
  
@@ -78,21 +93,21 @@ Componentes agrupados por responsabilidade em três servidores, equilibrando cus
  
 **Máquina 2 — Processador de Dados + Back-end + Front-end**
  
-| Componente           | RAM       | Armazenamento  | Sistema Operacional     |
-|----------------------|-----------|----------------|-------------------------|
-| Processador de Dados | 4 GB      | 20 GB SSD      | Ubuntu Server 22.04 LTS |
-| Back-end API         | 2 GB      | 20 GB SSD      | Ubuntu Server 22.04 LTS |
-| Front-end            | 2 GB      | 20 GB SSD     | Ubuntu Server 22.04 LTS |
+| Componente           | RAM      | Armazenamento | Sistema Operacional     |
+|----------------------|----------|---------------|-------------------------|
+| Processador de Dados | 4 GB     | 20 GB SSD     | Ubuntu Server 22.04 LTS |
+| Back-end API         | 2 GB     | 20 GB SSD     | Ubuntu Server 22.04 LTS |
+| Front-end            | 2 GB     | 20 GB SSD     | Ubuntu Server 22.04 LTS |
 | **Total**            | **8 GB** | **60 GB SSD** | —                       |
  
 **Máquina 3 — PostgreSQL**
  
-| Componente   | RAM      | Armazenamento | Sistema Operacional     |
-|--------------|----------|---------------|-------------------------|
-|  PostgreSQL  | 4 GB     | 100 GB SSD     | Ubuntu Server 22.04 LTS |
-| **Total**    | **4 GB** | **100 GB SSD** | —                       |
+| Componente  | RAM      | Armazenamento  | Sistema Operacional     |
+|-------------|----------|----------------|-------------------------|
+| PostgreSQL  | 4 GB     | 100 GB SSD     | Ubuntu Server 22.04 LTS |
+| **Total**   | **4 GB** | **100 GB SSD** | —                       |
  
-#### 1.7.2 Recomendado — 1 Máquina por Componente
+#### 1.7.3 Recomendado — 1 Máquina por Componente
  
 Cada componente em sua própria máquina, com isolamento total de falhas e recursos dedicados.
  
@@ -106,7 +121,7 @@ Cada componente em sua própria máquina, com isolamento total de falhas e recur
 | 6       | Front-end            | 2 GB      | 20 GB SSD      | Ubuntu Server 22.04 LTS |
 | —       | **Total**            | **34 GB** | **230 GB SSD** | —                       |
  
-#### 1.7.3 Comparativo
+#### 1.7.4 Comparativo
  
 | Critério              | Mínimo Aceitável (3 máquinas)                       | Recomendado (6 máquinas)                            |
 |-----------------------|-----------------------------------------------------|-----------------------------------------------------|
@@ -119,12 +134,12 @@ Cada componente em sua própria máquina, com isolamento total de falhas e recur
  
 #### Vantagens e Desvantagens por Requisito
  
-| Requisito         |  Com o requisito atendido                                      |  Sem o requisito                                                  |
-|-------------------|------------------------------------------------------------------|---------------------------------------------------------------------|
-| **RAM adequada**  | Processos operam sem swapping; suportam picos de carga          | Swapping degrada todos os serviços; risco de OOM em picos de alerta |
-| **SSD**           | Baixa latência de I/O para MongoDB, PostgreSQL e logs           | HDD causa gargalo severo em workloads mistos de leitura e escrita   |
-| **100 GB+ (PG)**  | Acomoda crescimento histórico de medições por anos              | Disco cheio corrompe transações em andamento (perda de dados)       |
-| **Ubuntu LTS**    | Suporte oficial a pacotes do MongoDB, PostgreSQL e Node.js      | Incompatibilidade de drivers e ausência de patches de segurança     |
+| Requisito        | ✅ Com o requisito atendido                                      | ❌ Sem o requisito                                                  |
+|------------------|------------------------------------------------------------------|---------------------------------------------------------------------|
+| **RAM adequada** | Processos operam sem swapping; suportam picos de carga          | Swapping degrada todos os serviços; risco de OOM em picos de alerta |
+| **SSD**          | Baixa latência de I/O para MongoDB, PostgreSQL e logs           | HDD causa gargalo severo em workloads mistos de leitura e escrita   |
+| **100 GB+ (PG)** | Acomoda crescimento histórico de medições por anos              | Disco cheio corrompe transações em andamento (perda de dados)       |
+| **Ubuntu LTS**   | Suporte oficial a pacotes do MongoDB, PostgreSQL e Node.js      | Incompatibilidade de drivers e ausência de patches de segurança     |
  
 ---
  
@@ -137,4 +152,3 @@ O workflow cuida tanto do deploy em **staging** quanto em **produção**, de aco
  
 - Push na branch `release` → **Deploy em Staging** (automático)
 - Push na branch `main` → **Deploy em Produção** (requer aprovação manual via GitHub Environments)
- 
