@@ -118,8 +118,8 @@ A decisão de adotar a arquitetura mínima neste momento é a correta: o sistema
 
 <br>
 
-## Decisão Adotada
-Para o desenvolvimento do sistema, foi adotada a **Arquitetura Mínimo Aceitável (3 servidores)**. Essa escolha foi embasada na avaliação dos requisitos funcionais e não funcionais do projeto, confirmando que todos eles são plenamente atendidos por essa configuração. Dentre as justificativas técnicas de escolha estão:
+## 4. Justificativa da Decisão Adotada
+Para o desenvolvimento do sistema, foi adotada a **Arquitetura Mínimo Aceitável**. Essa escolha foi embasada na avaliação dos requisitos funcionais e não funcionais do projeto, confirmando que todos eles são plenamente atendidos por essa configuração. Dentre as justificativas técnicas de escolha estão:
 
 <br>
 
@@ -153,13 +153,15 @@ Dado o padrão de envio a cada 5 minutos por estação, o servidor processa cada
 
 <br>
 
-**4.5 - Manutenção e Evolução** <br>
+**4.5 - Manutenção e Evolução** 
+
 Em uma arquitetura distribuída, identificar a origem de um problema exige correlacionar logs de múltiplos servidores, o que aumenta o tempo de resposta a incidentes.
 A arquitetura mínima facilita a identificação de problemas e reduz a necessidade de monitoramento distribuído, já que ela tem menos superfície de falha e menos camadas para atravessar na hora de investigar. Além disso, permite uma evolução incremental: o sistema pode ser desacoplado futuramente, caso haja crescimento de escala ou necessidade de maior disponibilidade, sem que a base de código precise ser reescrita.
 
 <br>
 
-**4.6 - Conclusão** <br>
-A escolha da Arquitetura Mínimo Aceitável foi motivada por um equilíbrio entre custo, simplicidade e desempenho. Todos os requisitos funcionais e não funcionais do projeto são atendidos por essa configuração. Essa abordagem permite entregar um sistema funcional, eficiente e sustentável dentro dos recursos disponíveis, evitar complexidade desnecessária sem comprometer a qualidade, e manter a possibilidade de evolução para uma arquitetura mais robusta conforme o escopo exigir.
+**4.6 - Conclusão** 
+
+A escolha da **Arquitetura Mínimo Aceitável** foi motivada por um equilíbrio entre custo, simplicidade e desempenho. Todos os requisitos funcionais e não funcionais do projeto são atendidos por essa configuração. Essa abordagem permite entregar um sistema funcional, eficiente e sustentável dentro dos recursos disponíveis, evitar complexidade desnecessária sem comprometer a qualidade, e manter a possibilidade de evolução para uma arquitetura mais robusta conforme o escopo exigir.
 
 ---
