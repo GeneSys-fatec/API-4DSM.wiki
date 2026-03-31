@@ -1,4 +1,4 @@
-<h1 align="center">Sprint 1: 16/03/2026 - 05/04/2026</h1>
+# Sprint 1: 16/03/2026 - 05/04/2026
 
 O projeto baseia-se no desenvolvimento de um sistema de coleta de dados de estações meteorológicas.
 Esse sistema permitirá coletar automaticamente os dados ambientais, armazená-los em banco de dados e apresentá-los por meio de dashboards, relatórios e alertas climáticos para o público. Dessa forma, instituições públicas poderão monitorar condições climáticas em tempo real, identificar riscos e apoiar a tomada de decisões relacionadas à gestão ambiental e prevenção de desastres.
@@ -10,27 +10,42 @@ Tendo em mente o MVP, a primeira sprint se deu com a elaboração da Arquitetura
 ## 🎯 Objetivos da Sprint
 O principal objetivo para essa primeira sprint era desenvolver o CRUD completo das entidades, tanto o front-end quanto o back-end.
 
-- **RF:** O sistema deve oferecer operações completas de criação, leitura, atualização e exclusão (CRUD) para estações, parâmetros meteorológicos, alertas e usuários.
+**Requisito**: O sistema deve oferecer operações completas de criação, leitura, atualização e exclusão (CRUD) para estações, parâmetros meteorológicos, alertas e usuários.
 
 <br>
 
 ### Backlog da Sprint
 
-| ID  | Prioridade | User Story | Sprint | Story Points |
-|-----|------------|------------|--------|--------------|
-| US1 | Alta | Eu como administrador, desejo realizar login na área administrativa do sistema, para acessar e gerenciar as funcionalidades administrativas da plataforma, garantindo que apenas usuários autorizados possam realizar alterações no sistema. | 1 | 13 |
-| US2 | Alta | Eu como administrador, desejo cadastrar estações meteorológicas, para registrar os locais de coleta de dados climáticos. | 1 | 8 |
-| US3 | Alta | Eu como administrador, desejo configurar parâmetros meteorológicos e seus limites, para definir quais variáveis ambientais serão monitoradas e identificar condições climáticas de risco. | 1 | 8 |
-| US4 | Alta | Eu como administrador, desejo cadastrar novos administradores no sistema para permitir que outros usuários autorizados possam gerenciar a plataforma. | 1 | 8 |
+| ID  | Requisito | Prioridade | User Story | Sprint | Story Points |
+|-----|-----------|------------|------------|--------|--------------|
+| US1 | RF09 | Alta | Eu como administrador, desejo realizar login na área administrativa do sistema, para acessar e gerenciar as funcionalidades administrativas da plataforma, garantindo que apenas usuários autorizados possam realizar alterações no sistema. | 1 | 13 |
+| US2 | RF01, RF02, RF07 | Alta | Eu como administrador, desejo cadastrar estações meteorológicas, para registrar os locais de coleta de dados climáticos. | 1 | 8 |
+| US3 | RF02 | Alta | Eu como administrador, desejo configurar parâmetros meteorológicos e seus limites, para definir quais variáveis ambientais serão monitoradas e identificar condições climáticas de risco. | 1 | 8 |
+| US4 | RF02, RF09 | Alta | Eu como administrador, desejo cadastrar novos administradores no sistema para permitir que outros usuários autorizados possam gerenciar a plataforma. | 1 | 8 |
 
 <br>
 
 ### Arquitetura do Sistema
-![Arquitetura do Projeto Mínimo Aceitável jpg](https://github.com/user-attachments/assets/fc40e3b7-ac7d-43c7-b6b9-b7d019a7962b)
+#### Arquitetura Física
+
+![Arquitetura Física do Projeto](https://github.com/user-attachments/assets/54079c4b-7298-4fb8-a022-5700d4787967)
+
+#### Arquitetura Lógica
+
+![Arquitetura Lógica do Projeto](https://github.com/user-attachments/assets/00ea6de7-d080-4720-a058-1a6128b4e521)
+
 
 <br>
 
 ### Modelagem de Dados
+**🔗 Clique no link abaixo para visualizar mais detalhes da Modelagem de Dados do sistema:**
+> [Modelagem de Dados](https://github.com/user-attachments/files/26380484/Modelagem-de-Dados.pdf)
+
+<br>
+
+### Repositório do Projeto
+**🔗 Clique no link abaixo para visualizar mais detalhes do Repositório do Projeto:**
+> [Repositório](https://github.com/GeneSys-fatec/API-4DSM)
 
 <br>
 
