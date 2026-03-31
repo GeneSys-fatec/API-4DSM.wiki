@@ -10,9 +10,8 @@ Tendo em mente o MVP, a primeira sprint se deu com a elaboração da Arquitetura
 ## 🎯 Objetivos da Sprint
 O principal objetivo para essa primeira sprint era desenvolver o CRUD completo das entidades, tanto o front-end quanto o back-end.
 
-**Requisito**: O sistema deve oferecer operações completas de criação, leitura, atualização e exclusão (CRUD) para estações, parâmetros meteorológicos, alertas e usuários.
+_"O sistema deve oferecer operações completas de criação, leitura, atualização e exclusão (CRUD) para estações, parâmetros meteorológicos, alertas e usuários."_
 
-<br>
 
 ### Backlog da Sprint
 
@@ -23,7 +22,6 @@ O principal objetivo para essa primeira sprint era desenvolver o CRUD completo d
 | US3 | RF02 | Alta | Eu como administrador, desejo configurar parâmetros meteorológicos e seus limites, para definir quais variáveis ambientais serão monitoradas e identificar condições climáticas de risco. | 1 | 8 |
 | US4 | RF02, RF09 | Alta | Eu como administrador, desejo cadastrar novos administradores no sistema para permitir que outros usuários autorizados possam gerenciar a plataforma. | 1 | 8 |
 
-<br>
 
 ### Arquitetura do Sistema
 #### Arquitetura Física
@@ -35,13 +33,10 @@ O principal objetivo para essa primeira sprint era desenvolver o CRUD completo d
 ![Arquitetura Lógica do Projeto](https://github.com/user-attachments/assets/00ea6de7-d080-4720-a058-1a6128b4e521)
 
 
-<br>
-
 ### Modelagem de Dados
 **🔗 Clique no link abaixo para visualizar mais detalhes da Modelagem de Dados do sistema:**
 > [Modelagem de Dados](https://github.com/user-attachments/files/26380484/Modelagem-de-Dados.pdf)
 
-<br>
 
 ### Repositório do Projeto
 **🔗 Clique no link abaixo para visualizar mais detalhes do Repositório do Projeto:**
