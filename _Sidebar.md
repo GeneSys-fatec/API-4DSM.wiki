@@ -1,22 +1,28 @@
-🏠 Home
+HOME
 
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki'>Home</a>
 
-📦 Produto
+
+PRODUTO
 
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Sobre-o-Produto'>Sobre o Produto</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Arquitetura-do-Sistema'>Arquitetura do Sistema</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Requisitos'>Requisitos</a>
-- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Resultados'>Resultados</a>
 
-⚙️ Processos
+
+RESULTADOS
+
+- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Entregáveis-Sprint-1'>Sprint 1</a>
+
+
+PROCESSOS
 
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Metodologia-Ágil'>Metodologia Ágil</a>
-- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Documentação-Geral-de-Processos'>Documentação Geral de Processos</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Fluxo-de-Desenvolvimento'>Fluxo de Desenvolvimento</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Controle-de-Versão'>Controle de Versão</a>
 
-🤖 DevOps
+
+DEVOPS
 
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Garantia-de-Qualidade'>Garantia de Qualidade (QA)</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Testes-Unitários'>Testes Unitários</a>
