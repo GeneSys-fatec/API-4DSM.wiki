@@ -3,7 +3,7 @@ Análise comparativa das arquiteturas para o sistema de coleta de dados de esta�
 <br>
 
 ## 1. Visão Geral
-A aplicação está hospedada em servidores on-premise (máquinas locais), escolhidos pelo controle total sobre o hardware, sem custo recorrente de cloud e acesso direto à rede interna. O ambiente utiliza o sistema operacional Ubuntu Server 22.04 LTS pela sua leveza, estabilidade e ampla compatibilidade com ferramentas de produção.
+A aplicação está hospedada em servidores on-premise (máquinas locais), escolhidos pelo controle total sobre o hardware, e acesso direto à rede interna. O ambiente utiliza o sistema operacional Ubuntu Server 22.04 LTS pela sua leveza, estabilidade e ampla compatibilidade com ferramentas de produção.
 
 <br>
 
