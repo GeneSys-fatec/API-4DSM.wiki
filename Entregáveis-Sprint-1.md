@@ -37,11 +37,6 @@ _"O sistema deve oferecer operações completas de criação, leitura, atualiza�
 **🔗 Clique no link abaixo para visualizar mais detalhes da Modelagem de Dados do sistema:**
 > [Modelagem de Dados](https://github.com/user-attachments/files/26380484/Modelagem-de-Dados.pdf)
 
-
-### Repositório do Projeto
-**🔗 Clique no link abaixo para visualizar mais detalhes do Repositório do Projeto:**
-> [Repositório](https://github.com/GeneSys-fatec/API-4DSM)
-
 <br>
 
 ## ☑️ Entrega
