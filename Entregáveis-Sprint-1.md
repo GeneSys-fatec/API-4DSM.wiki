@@ -48,13 +48,16 @@ _"O sistema deve oferecer operações completas de criação, leitura, atualiza�
 
 Veja a entrega da primeira sprint a seguir:
 
-<a href=''>Vídeo do Projeto</a>
+<a href='https://youtu.be/m4sEB9klfE4'>Vídeo do Projeto</a>
 
 <br>
 
 ## 📈 Métricas do Time
 
 O acompanhamento de atividades, se encontra na imagem adiante, que contém o gráfico Burndown gerado pela equipe, onde o eixo X são os dias trabalhados na sprint e os valores do eixo Y representam as entregas e esforços realizados com o passar do tempo, incluindo as atividades desenvolvidas e seus responsáveis.
+
+<img width="1550" height="756" alt="Burndown Chart Sprint 1" src="https://github.com/user-attachments/assets/766402a9-c2e5-4e15-ac7e-157bbbc40f8e" />
+
 
 <br>
 
