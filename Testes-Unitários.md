@@ -1,119 +1,35 @@
 # ☑️ Testes Unitários
-# Padrões de Testes Unitários
 
-## 1. Objetivo e Definição
-O teste unitário constitui a base da pirâmide de qualidade de software do projeto. O objetivo deste nível é garantir que a menor parte testável do código funcione corretamente de forma isolada de bancos de dados, redes, APIs externas e do sistema de arquivos. A execução deve ocorrer de forma rápida, permitindo um ciclo de feedback contínuo durante o desenvolvimento.
+## 1. Objetivo e Diretrizes
+Este documento estabelece as políticas obrigatórias para a inclusão de testes unitários no ciclo de vida de desenvolvimento de software da equipe. O propósito desta governança é transferir a validação de qualidade de um processo de confiança manual para um **Portão de Qualidade (Quality Gate) automatizado**. A implementação desta política altera os critérios de planejamento, desenvolvimento e aprovação, garantindo que nenhum código seja integrado à branch principal sem comprovação técnica de seu funcionamento e sem garantir que lógicas anteriores não foram quebradas (prevenção de regressão).
 
-## 2. Escopo: O que é uma Unidade de Teste?
-No contexto da nossa arquitetura de microsserviços, englobamos tanto o ecossistema Node.js/TypeScript (Processador e Backend) quanto o ecossistema Python (Receptor de Dados), as seguintes estruturas são consideradas unidades testáveis:
+## 2. Impacto no Planejamento (Sprint Planning e DoR)
+A adoção de testes unitários altera o fluxo de planejamento e estimativa de esforço da equipe:
+* **Estimativa de Esforço (Story Points):** O tempo necessário para arquitetar e escrever os testes deve ser obrigatoriamente contabilizado na estimativa da tarefa durante a Sprint Planning.
+* **Definition of Ready (DoR):** Nenhuma tarefa poderá ser iniciada (movida para *In Progress*) se os Critérios de Aceite e Regras de Negócio não estiverem detalhados de forma a permitir a criação de cenários de teste.
 
-* **Casos de Uso / Services:** A lógica de negócio pura da aplicação.
-* **Controllers:** O tratamento de requisições e respostas.
-* **Métodos de Classe e Funções Anônimas:** Algoritmos de cálculo, formatação de dados, conversões de payload (estruturação dos dados brutos vindos da ESP32) e validações customizadas.
+## 3. Contrato de Integração (Desenvolvimento e CI/CD)
+Para que a automação orquestrada pela equipe de DevOps funcione sem intervenção manual, estabelece-se um contrato rígido de nomenclatura de arquivos.
+* **Ecossistema Node.js/TypeScript:** Todos os arquivos de teste devem, obrigatoriamente, possuir o sufixo `.test.ts`.
+* **Ecossistema Python:** Todos os arquivos de teste devem, obrigatoriamente, possuir o prefixo `test_*.py`.
+* **Ação:** Arquivos fora deste padrão não serão reconhecidos pela esteira de Integração Contínua (CI), resultando na falha automática da validação da tarefa.
 
+## 4. Orquestração e Portões de Qualidade (Branch Protection)
+A validação do código deixa de ser discricionária e passa a ser regida por regras de proteção de branch (*Branch Protection Rules*) no repositório.
+* **Gatilho de Validação:** A abertura de qualquer Pull Request (PR) direcionado à branch `develop` aciona automaticamente a pipeline de Integração Contínua.
+* **Bloqueio de Merge:** O botão de integração (Merge) é bloqueado por padrão. Ele será habilitado exclusivamente se a esteira de CI compilar o código, executar a suíte de testes unitários em ambiente isolado e retornar sucesso total. Falhas exigem correção imediata pelo autor na branch de origem.
 
-## 3. Ferramentas e Padrões de Escrita
+## 5. Auditoria e Revisão de Código (Code Review)
+O processo de revisão humana atua como complemento à automação, focando na qualidade semântica da entrega.
+* **Responsabilidade do Revisor:** O desenvolvedor responsável pelo Code Review assume o papel de auditor. É seu dever verificar se os testes inseridos no PR cobrem de fato os Critérios de Aceitação da tarefa ou se são testes superficiais.
+* **Bloqueio Humano:** A identificação de tarefas sem testes ou com cobertura ineficaz deve ser sinalizada com o status de "Correção/Erro", atuando como um bloqueio formal que impede a aprovação do Pull Request.
 
-Devido à natureza poliglota do sistema, adotamos ferramentas nativas e consolidadas para cada ecossistema, mantendo a mesma filosofia de qualidade.
+## 6. Fluxo de Resolução de Bugs (Fixes)
+A identificação de falhas no sistema em ambientes de homologação ou produção obedece a um novo fluxo de correção guiado por testes:
+1. **Reprodução:** O desenvolvedor deve primeiramente escrever um teste unitário que simule e reproduza a falha reportada (o teste irá falhar).
+2. **Correção:** O código da aplicação é ajustado até que o teste recém-criado seja aprovado (fique verde).
+3. **Prevenção:** O teste é mantido na base de código para garantir que o mesmo erro não sofra regressão em Sprints futuras.
 
-### Estrutura de Diretórios e Nomenclatura
-* Todos os arquivos de teste devem ser criados dentro do diretório `/tests/unit` na raiz de seus respectivos microsserviços.
-
-
-* **Ecossistema TypeScript**: O arquivo deve obrigatoriamente utilizar o sufixo `.test.ts`.
-
-
-* **Ecossistema Python**: O arquivo deve obrigatoriamente utilizar o prefixo `test_*.py`.
-
-### Framework e Mocks
-#### Para TypeScript:
-* **Ferramenta Base:** O framework **Vitest** será utilizado como ferramenta principal de execução e asserção, garantindo alta performance e alinhamento nativo com o ecossistema de compilação do projeto.
-
-
-* **Isolamento Total:** É mandatório utilizar a API nativa do Vitest (como ``vi.mock()``, ``vi.spyOn()``) para simular dependências fora da unidade testada.
-
-
-* **Validação:** A função `expect()` deve ser utilizada para testar as saídas esperadas.
-
-#### Para Python:
-* **Ferramenta Base:** O framework **pytest** será utilizado como ferramenta principal de execução dos testes.
-
-
-* **Isolamento Total:** As dependências externas (como o client MQTT ou a conexão com o MongoDB) devem ser estritamente isoladas utilizando a biblioteca nativa ``unittest.mock``
-
-
-* **Validação:** A palavra-chave nativa assert do Python será utilizada para validar os resultados.
-
-### Estrutura do Teste e Exemplos Práticos
-
-* **Clareza e Descrição:** Deve-se utilizar uma string explicativa clara sobre o comportamento específico que o teste visa garantir. A descrição deve focar no comportamento esperado e na condição testada.
-  * **Padrão Incorreto:** `testa o desconto` ou `test_desconto`
-
-  * **Padrão Correto:** deve calcular o valor total com desconto aplicado corretamente ou ``test_deve_calcular_total_com_desconto``
-  
-
-* **Padrão AAA (Arrange, Act, Assert):** Todo teste deve, preferencialmente, seguir o padrão estrutural de três etapas para manter a legibilidade e a organização (Preparar, Organizar e Verificar). 
-
-O bloco de código abaixo ilustra a aplicação prática deste padrão:
-
-```typescript
-import { describe, it, expect } from 'vitest';
-import { calcularTotalComDesconto } from './calculadora-service';
-
-describe('CalculadoraService', () => {
-  it('deve calcular o valor total com desconto aplicado corretamente', () => {
-    // 1. Arrange (Preparar o estado e as variáveis)
-    const valorBase = 100;
-    const porcentagemDesconto = 20;
-    const resultadoEsperado = 80;
-
-    // 2. Act (Agir / Executar a função testada)
-    const resultado = calcularTotalComDesconto(valorBase, porcentagemDesconto);
-
-    // 3. Assert (Verificar se a saída corresponde ao esperado)
-    expect(resultado).toBe(resultadoEsperado);
-  });
-});
-```
-
-```Python
-from calculadora_service import calcular_total_com_desconto
-
-def test_deve_calcular_total_com_desconto_correto():
-    # 1. Arrange (Preparar o estado e as variáveis)
-    valor_base = 100
-    porcentagem_desconto = 20
-    resultado_esperado = 80
-
-    # 2. Act (Agir / Executar a função testada)
-    resultado = calcular_total_com_desconto(valor_base, porcentagem_desconto)
-
-    # 3. Assert (Verificar se a saída corresponde ao esperado)
-    assert resultado == resultado_esperado
-```
-## 4. Integração Contínua (CI/CD) e Execução
-
-A execução da suíte unitária integra o fluxo obrigatório de Integração Contínua (CI/CD).
-
-* **Ambiente Local:** Antes de enviar a task para a branch correspondente no repositório remoto, os testes unitários devem ser executados localmente. No ecossistema TypeScript através do comando `npm run test:unit`. No ecossitema Python, através do comando `pytest tests/unit`.
-
-
-* **Automatização na Esteira (CI):** Após o envio, os testes serão executados automaticamente pela esteira de CI/CD em todo commit e por Pull Request (PR) aberto (cobrindo primariamente os PRs que apontam para a branch `develop`). A pipeline executará processos paralelos para Node.js e Python.
-
-* **Critério de Validação:** Este processo serve para a validação técnica da equipe quanto ao que está sendo entregue e para manter os desenvolvedores cientes caso uma nova funcionalidade quebre parte da aplicação em ambiente remoto.
-
-## 5. Responsabilidades da Equipe
-
-Em conformidade com o Guia de Desenvolvimento do projeto, a qualidade do código possui responsáveis definidos no fluxo de trabalho:
-
-### Responsabilidades do Desenvolvedor da Feature
-* O desenvolvedor responsável deve sempre entregar, juntamente da task, pelo menos um teste unitário que valide a nova feature desenvolvida, respeitando as ferramentas do microsserviço em questão.
-
-
-* Quando a inserção de uma nova feature quebra um teste que encontrava-se anteriormente funcional, é estritamente dever do desenvolvedor da task atual resolver o erro antes de entregá-la para revisão.
-
-### Responsabilidades do Revisor do Código (Code Review)
-* Ao avaliar a aprovação de um PR, o desenvolvedor designado como revisor deve verificar de forma ativa se a task contempla um teste unitário de valor que abranja a regra de negócio.
-
-
-* Se a submissão não contemplar testes adequados, o PR deverá receber um comentário do tipo "Correção", o qual atua como um bloqueio que impede a aprovação final e o merge para a branch `develop`.
+## 7. Definition of Done (DoD)
+A conclusão de uma funcionalidade está estritamente condicionada à política de qualidade:
+* Uma tarefa apenas alcança o status de `Concluído` (Done) mediante a entrega conjunta da lógica de negócio e seus respectivos testes unitários, com aprovação registrada de forma automatizada pela esteira de CI/CD e revisão humana concluída.
