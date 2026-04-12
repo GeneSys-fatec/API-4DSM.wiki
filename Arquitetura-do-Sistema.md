@@ -12,7 +12,8 @@ A aplicação está hospedada em servidores on-premise (máquinas locais), escol
 ### 2.1 Arquitetura Recomendada (5 Servidores)
 Os dados são enviados pelas estações (ESP32) para um **receptor de dados**, que realiza a ingestão e armazena os dados brutos em um **banco NoSQL (MongoDB)** → o **backend**, integrado ao **processador de dados**, realiza a validação, transformação e persistência das informações no **banco relacional (PostgreSQL)**  → o **frontend** consome a API do backend para exibir dashboards e relatórios ao usuário. 
 
-![Arquitetura-Física-do-Projeto-(Recomendado)](https://github.com/user-attachments/assets/a139a4af-bf93-4b32-9612-462d4bd132c4)
+![Arquitetura Física Recomendada do Projeto -API](https://github.com/user-attachments/assets/161b4aa4-ec6b-40e5-abcf-18405fb82b40)
+
 
 Nessa configuração, cada componente possui um servidor dedicado com recursos exclusivos:
 
@@ -43,7 +44,7 @@ Servidor | Componente | RAM | Armazenamento | Sistema Operacional
 ### 2.2 Arquitetura Mínimo Aceitável (3 Servidores)
 O **receptor de dados** (Servidor 1) é responsável pela ingestão via MQTT e encaminha os dados brutos ao **MongoDB** (Servidor 2) via HTTP → o **processador de dados** consome o MongoDB, valida e transforma os dados, persistindo-os no **PostgreSQL** → o **backend** expõe a API consumida pelo **frontend**, ambos hospedados no mesmo servidor junto ao processador e ao banco relacional (Servidor 3), consolidando toda a lógica de negócio e persistência em um único servidor.
 
-![Arquitetura-Física-do-Projeto](https://github.com/user-attachments/assets/4c9fd757-d413-4781-993d-ae00178f1348)
+![Arquitetura Física do Projeto - API](https://github.com/user-attachments/assets/6ea04d48-802c-48ae-b738-f9e0ee831870)
 
 Os componentes são agrupados em três servidores, equilibrando custo e isolamento:
 
