@@ -10,7 +10,7 @@ A aplicação está hospedada em servidores on-premise (máquinas locais), escol
 ## 2. Arquiteturas Avaliadas
 
 ### 2.1 Arquitetura Recomendada (5 Servidores)
-Os dados são enviados pelas estações (ESP32) para um **receptor de dados**, que realiza a ingestão e armazena os dados brutos em um **banco NoSQL (MongoDB)** → o **backend**, integrado ao **processador de dados**, realiza a validação, transformação e persistência das informações no **banco relacional (PostgreSQL)**  → o **frontend** consome a API do backend para exibir dashboards e relatórios ao usuário. 
+Os dados meteorológicos são enviados pelas estações (ESP32) para um **receptor de dados**, que realiza a ingestão e armazena os dados brutos em um **banco NoSQL (MongoDB)** → o **backend**, integrado ao **processador de dados**, realiza a validação, transformação e persistência das informações no **banco relacional (PostgreSQL)**  → o **frontend** consome a API do backend para exibir dashboards e relatórios ao usuário. 
 
 ![Arquitetura Física Recomendada do Projeto -API](https://github.com/user-attachments/assets/161b4aa4-ec6b-40e5-abcf-18405fb82b40)
 
