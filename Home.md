@@ -41,7 +41,6 @@ Entenda mais sobre o produto, o que a equipe GeneSys fez e como funciona:
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Sobre-o-Produto'>Sobre o Produto</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Arquitetura-do-Sistema'>Arquitetura do Sistema</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Requisitos'>Requisitos</a>
-- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Resultados'>Resultados</a>
 
 ### ⚙️ Processos
 Entenda mais como nós trabalhamos e organizamos o desenvolvimento:
