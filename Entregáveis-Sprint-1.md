@@ -26,12 +26,12 @@ _"O sistema deve oferecer operações completas de criação, leitura, atualiza�
 ### Arquitetura do Sistema
 #### Arquitetura Física
 
-![Arquitetura Física do Projeto - API](https://github.com/user-attachments/assets/37c6edea-2b8e-4b28-9783-7d165f5b15fa)
+![Arquitetura Física - API](https://github.com/user-attachments/assets/e55912a6-d8d5-4094-8d46-e9fae2a01e75)
 
 
 #### Arquitetura Lógica
 
-![Arquitetura Lógica do Projeto - API](https://github.com/user-attachments/assets/2ac92d1e-6f30-4a9a-8be2-87ce4cfd0741)
+![Arquitetura Lógica - API](https://github.com/user-attachments/assets/c9b7e89c-1e55-4623-abd1-e51822d56608)
 
 
 ### Modelagem de Dados
