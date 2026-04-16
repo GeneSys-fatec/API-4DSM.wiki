@@ -13,7 +13,8 @@ O projeto utiliza Git Flow com 3 branches principais:
 | **release** | Criada a partir da `develop` → utilizada para testes finais, correções de bugs e ajustes antes do merge na `master`. |
 | **master** | Branch principal de **produção** → versão estável e pronta para uso do sistema. |
 
-![Fluxograma do Processo de Desenvolvimento](https://github.com/user-attachments/assets/bf223e8a-97ec-471d-adb4-5323482055f0)
+<img width="1682" height="928" alt="Fluxograma do Processo de Desenvolvimento" src="https://github.com/user-attachments/assets/ff6ddadf-403a-4519-a13e-4ef477147f8e" />
+
 
 <br>
 
