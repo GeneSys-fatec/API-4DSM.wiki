@@ -16,7 +16,7 @@ O projeto utiliza Git Flow com 3 branches principais:
 ![Fluxograma do Processo de Desenvolvimento](https://github.com/user-attachments/assets/ff6ddadf-403a-4519-a13e-4ef477147f8e)
 
 **:link: Clique no link abaixo para visualizar mais detalhes do fluxograma do processo de desenvolvimento:**
-> [Arquitetura do Sistema](https://miro.com/app/board/uXjVGhGeLNA=/?share_link_id=999736551318)
+> [Fluxograma](https://miro.com/app/board/uXjVGhGeLNA=/?share_link_id=999736551318)
 
 <br>
 
