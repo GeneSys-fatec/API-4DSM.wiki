@@ -1,5 +1,3 @@
-# Arquitetura e Deploy Automático
- 
 ## 1. Arquitetura
  
 A aplicação está hospedada em servidores **on-premise** (máquinas locais), escolhidos pelo controle total sobre o hardware, sem custo recorrente de cloud e acesso direto à rede interna. Por tratar-se de um projeto de caráter estratégico, toda a infraestrutura opera sobre **VMs isoladas**, garantindo isolamento, integridade e estabilidade entre os componentes.
@@ -186,3 +184,5 @@ O workflow cuida tanto do deploy em **homologação** quanto em **produção**, 
  
 - Push na branch `release` → **Deploy em Homologação** (automático)
 - Push na branch `main` → **Deploy em Produção** (requer aprovação manual via GitHub Environments)
+
+---
