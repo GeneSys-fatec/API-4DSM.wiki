@@ -1,5 +1,3 @@
-# 🧬 Controle de Versão
-
 Este projeto utiliza **Semantic Versioning** para organizar e comunicar as mudanças entre versões do sistema. <br>
 O versionamento segue o padrão `x.y.z`, permitindo identificar rapidamente o impacto de cada atualização no sistema.
 
