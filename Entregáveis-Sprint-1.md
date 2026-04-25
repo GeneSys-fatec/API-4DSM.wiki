@@ -55,8 +55,4 @@ O acompanhamento de atividades, se encontra na imagem adiante, que cont√©m o gr√
 <img width="1550" height="756" alt="Burndown Chart Sprint 1" src="https://github.com/user-attachments/assets/766402a9-c2e5-4e15-ac7e-157bbbc40f8e" />
 
 
-<br>
-
-<div align="center">
-    
-</div>
+---
