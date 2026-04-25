@@ -1,5 +1,3 @@
-# 🔄 Metodologia Ágil (Scrum)
-
 A equipe GeneSys adota a Metodologia Ágil Scrum para gerenciar o desenvolvimento, garantir entregas incrementais, feedback contínuo do cliente e melhoria constante do processo de trabalho da equipe.
 
 <br>
