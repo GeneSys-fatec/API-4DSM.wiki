@@ -3,9 +3,9 @@ Documentação do esquema do banco de dados relacional (PostgreSQL) utilizado pe
 <br>
 
 ## 1. Diagrama (DER)
- 
-<img width="2527" height="1391" alt="Modelagem de Dados - API" src="https://github.com/user-attachments/assets/5947590e-1bab-4865-b3f2-6996e712ea01" />
 
+![Modelagem de Dados](https://github.com/user-attachments/assets/b7f7ee51-4b1f-4a74-8eeb-99436be15bfb)
+ 
 ---
 
 <br>
