@@ -28,7 +28,6 @@ Esse sistema permitirá coletar automaticamente os dados ambientais, armazená-l
 - **Relatórios analíticos** com estatísticas dos dados coletados.
 - **CRUD completo** de estações, parâmetros, alertas e usuários.
 - **Guia educativo** sobre parâmetros meteorológicos.
----
 
 <br>
  
