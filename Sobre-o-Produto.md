@@ -41,8 +41,3 @@ A solução oferece suporte à tomada de decisão de órgãos públicos no monit
 [Backlog do Produto](https://github.com/user-attachments/files/26166943/Backlog.do.Produto.pdf)
 
 ---
-
-<p align="center">
-  Desenvolvido pela <strong>GeneSys</strong> em parceria com a <strong>Tecsus</strong><br>
-  Fatec São José dos Campos - 4º Semestre
-</p>
