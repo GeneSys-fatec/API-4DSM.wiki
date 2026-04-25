@@ -1,61 +1,47 @@
-# Bem-vindo à documentação do projeto ClimaSense!
+# Bem-vindo ao Projeto ClimaSense!
 
-O ClimaSense é um sistema completo de monitoramento meteorológico desenvolvido em parceria com a Tecsus para Órgãos Públicos.
+Esta é a documentação oficial do **Projeto ClimaSense**, uma solução completa de monitoramento meteorológico desenvolvida pela equipe GeneSys para a empresa Tecsus.
 
 <br>
 
-### O Problema
+## O Problema
 
-A empresa Tecsus pretende expandir suas soluções de IoT para monitoramento ambiental utilizando estações meteorológicas de baixo custo. Entretanto, os dados coletados por essas estações precisam ser recebidos, armazenados, processados e apresentados de forma organizada para que possam gerar informações úteis.
+A empresa Tecsus busca expandir suas soluções de IoT para monitoramento ambiental utilizando estações meteorológicas de baixo custo. Entretanto, os dados coletados por essas estações precisam ser recebidos, armazenados, processados e apresentados de forma organizada para que possam gerar informações úteis.
 
 Atualmente, há a necessidade de um sistema que centralize esses dados meteorológicos e permita sua análise de maneira acessível, especialmente para órgãos públicos responsáveis pelo monitoramento climático e prevenção de desastres naturais.
 
 <br>
 
-### Nossa Solução
+**💡 A Solução**
 
 Para isso, a nossa solução foi desenvolver um Sistema de Coleta de Dados de Estações Meteorológicas, capaz de integrar sensores instalados em estações meteorológicas com uma plataforma web.
 
 Esse sistema permitirá coletar automaticamente os dados ambientais, armazená-los em banco de dados e apresentá-los por meio de dashboards, relatórios e alertas climáticos. Dessa forma, instituições públicas poderão monitorar condições climáticas em tempo real, identificar riscos e apoiar a tomada de decisões relacionadas à gestão ambiental e prevenção de desastres.
 
 <br>
-
-### Principais Funcionalidades do Sistema:
-
-- **Datalogger** e **estação meteorológica física** para registro e envio de dados ambientais.
-- **Coleta automatizada de dados meteorológicos** enviados por sensores instalados em estações meteorológicas.
-- **Armazenamento e processamento dos dados ambientais** em um sistema centralizado.
-- **Cadastro e gerenciamento** de estações meteorológicas, parâmetros climáticos, alertas e usuários (CRUD).
-- **Dashboards interativos** para visualização de dados meteorológicos em gráficos e indicadores.
-- Geração de **relatórios analíticos** com estatísticas sobre os dados coletados.
-- Sistema de **alertas automáticos** quando parâmetros climáticos ultrapassarem limites definidos.
-- **Visualização das estações meteorológicas em mapa**, facilitando a identificação geográfica dos pontos de coleta.
-- **Guia educativo** sobre parâmetros meteorológicos, explicando o significado das medições apresentadas.
+ 
+**⚡ Principais Funcionalidades**
+ 
+- **Coleta automatizada** de dados meteorológicos via sensores.
+- **Dashboards interativos** com visualização em tempo real.
+- **Alertas automáticos** para parâmetros fora dos limites definidos.
+- **Relatórios analíticos** com estatísticas dos dados coletados.
+- **CRUD completo** de estações, parâmetros, alertas e usuários.
+- **Guia educativo** sobre parâmetros meteorológicos.
+---
 
 <br>
-
-## 📚 Navegue pela Documentação 
-
-### 📦 Produto
-Entenda mais sobre o produto, o que a equipe GeneSys fez e como funciona:
-- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Sobre-o-Produto'>Sobre o Produto</a>
-- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Arquitetura-do-Sistema'>Arquitetura do Sistema</a>
-- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Requisitos'>Requisitos</a>
-
-### ⚙️ Processos
-Entenda mais como nós trabalhamos e organizamos o desenvolvimento:
-- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Metodologia-Ágil'>Metodologia Ágil</a>
-- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Documentação-Geral-de-Processos'>Documentação Geral de Processos</a>
-- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Fluxo-de-Desenvolvimento'>Fluxo de Desenvolvimento</a>
-- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Controle-de-Versão'>Controle de Versão</a>
-
-### 🤖 DevOps
-Veja mais sobre nosso processo de DevOps (qualidades, testes e infraestrutura):
-- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Garantia-de-Qualidade'>Garantia de Qualidade (QA)</a>
-- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Testes-Unitários'>Testes Unitários</a>
-- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Testes-de-Integração'>Testes de Integração</a>
-- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Deploy-Automático'>Deploy Automático</a>
-
+ 
+## 🧭 Navegue pela Documentação
+ 
+| Seção | Descrição |
+|---|---|
+| 📦 [Produto](#) | Visão geral, sobre o sistema e requisitos. |
+| 🏗️ [Arquitetura](#) | Estrutura do sistema e modelagem de dados. |
+| 🔄 [Processo de Desenvolvimento](#) | Metodologia, fluxo e controle de versão. |
+| 📋 [Entregas](#) | Resultados por sprint. |
+| ⚙️ [DevOps & Qualidade](#) | QA, testes, CI e deploy automático. |
+ 
 ---
 
 <p align="center">
