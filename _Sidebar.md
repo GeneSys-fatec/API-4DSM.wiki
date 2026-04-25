@@ -10,13 +10,13 @@
 <br>
 
 🏗️ **Arquitetura**
-- <a href=''>Modelagem de Dados</a>
+- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Modelagem-de-Dados'>Modelagem de Dados</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Arquitetura-do-Sistema'>Arquitetura do Sistema</a>
 
 <br>
 
-⚙️ **Processo de Desenvolvimento**
-- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Metodologia-Ágil'>Metodologia Ágil</a>
+🔄 **Processo de Desenvolvimento**
+- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Metodologia-Ágil-(Scrum)'>Metodologia Ágil (Scrum)</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Fluxo-de-Desenvolvimento'>Fluxo de Desenvolvimento</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Controle-de-Versão'>Controle de Versão</a>
 
@@ -27,7 +27,7 @@
 
 <br>
 
-🔄 **DevOps & Qualidade**
+⚙️ **DevOps & Qualidade**
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Testes-Unitários'>Testes Unitários</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Deploy-Automático'>Deploy Automático</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Integração-Contínua-(CI)'>Integração Contínua (CI)</a>
