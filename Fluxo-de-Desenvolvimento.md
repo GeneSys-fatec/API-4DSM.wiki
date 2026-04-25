@@ -1,6 +1,4 @@
-# 🔀 Fluxo de Desenvolvimento
-
-Este documento define o padrão completo de trabalho com Git, incluindo nomenclatura de branches, commits, pull requests e fluxo de integração de código.
+Este documento define o padrão completo de trabalho com Git, incluindo **nomenclatura de branches**, **padrão de commits**, **pull requests** e **fluxo de integração de código**.
 
 <br>
 
