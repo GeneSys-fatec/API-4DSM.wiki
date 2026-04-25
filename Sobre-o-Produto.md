@@ -37,5 +37,12 @@ A solução oferece suporte à tomada de decisão de órgãos públicos no monit
 | US9 | Baixa | Eu como administrador, desejo gerar relatórios com dados meteorológicos coletados pelo sistema, para analisar informações climáticas e apoiar tomadas de decisão em situações de risco. | 3 | 5 |
 | US10 | Baixa | Eu como administrador, desejo editar meu perfil administrativo para manter minhas informações atualizadas no sistema. | 3 | 5 |
 
-📍**Documentação Completa** →
+📍**Documentação Completa do Backlog do Produto** →
 [Backlog do Produto](https://github.com/user-attachments/files/26166943/Backlog.do.Produto.pdf)
+
+---
+
+<p align="center">
+  Desenvolvido pela <strong>GeneSys</strong> em parceria com a <strong>Tecsus</strong><br>
+  Fatec São José dos Campos - 4º Semestre
+</p>
