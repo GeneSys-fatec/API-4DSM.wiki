@@ -1,4 +1,3 @@
-# 📑 Requisitos do Sistema 
 
 ### 🔸 Requisitos Funcionais
 | Requisito | Descrição |
