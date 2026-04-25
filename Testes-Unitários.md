@@ -1,5 +1,3 @@
-# ☑️ Testes Unitários
-
 ## 1. Objetivo e Diretrizes
 Este documento estabelece as políticas obrigatórias para a inclusão de testes unitários no ciclo de vida de desenvolvimento de software da equipe. O propósito desta governança é transferir a validação de qualidade de um processo de confiança manual para um **Portão de Qualidade (Quality Gate) automatizado**. A implementação desta política altera os critérios de planejamento, desenvolvimento e aprovação, garantindo que nenhum código seja integrado à branch principal sem comprovação técnica de seu funcionamento e sem garantir que lógicas anteriores não foram quebradas (prevenção de regressão).
 
@@ -33,3 +31,5 @@ A identificação de falhas no sistema em ambientes de homologação ou produç�
 ## 7. Definition of Done (DoD)
 A conclusão de uma funcionalidade está estritamente condicionada à política de qualidade:
 * Uma tarefa apenas alcança o status de `Concluído` (Done) mediante a entrega conjunta da lógica de negócio e seus respectivos testes unitários, com aprovação registrada de forma automatizada pela esteira de CI/CD e revisão humana concluída.
+
+---
