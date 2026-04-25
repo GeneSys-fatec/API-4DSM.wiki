@@ -101,8 +101,6 @@ O diagrama abaixo ilustra como os dados percorrem o sistema, da estação físic
       ↓
 [Front-end] ←— usuário final
 ```
- 
-<br>
 
 ### Como funciona na prática
  
@@ -112,7 +110,7 @@ A estação meteorológica (ESP32) lê os sensores e empacota as medições. A c
  
 **2. Ingestão**
 
-O Receptor de Dados recebe o payload e o persiste diretamente no MongoDB, sem nenhum processamento. Essa separação garante que a ingestão seja rápida e resiliente — mesmo que o processamento esteja lento ou indisponível, os dados brutos não são perdidos.
+O Receptor de Dados recebe o payload e o persiste diretamente no MongoDB, sem nenhum processamento. Essa separação garante que a ingestão seja rápida e resiliente - mesmo que o processamento esteja lento ou indisponível, os dados brutos não são perdidos.
  
 **3. Processamento**
 
