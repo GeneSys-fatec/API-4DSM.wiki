@@ -1,5 +1,3 @@
-# 🔗 Integração Contínua (CI)
-
 ## 📌 O que é CI?
 
 A **Integração Contínua (Continuous Integration - CI)** é uma prática que tem como objetivo garantir que todas as alterações realizadas pelos desenvolvedores sejam integradas de forma frequente, automatizada e segura ao repositório principal.
@@ -96,3 +94,4 @@ jobs:
       - name: Test # Executa testes automatizados
         run: npm run test:unit
 ```
+---
