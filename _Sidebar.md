@@ -1,28 +1,34 @@
+🏠 **Início**
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki'>Início</a>
 
+<br>
 
-- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Sobre-o-Produto'>Sobre o Produto</a>
-
-- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Arquitetura-do-Sistema'>Arquitetura do Sistema</a>
-
+📦 **O Produto**
+- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Sobre-o-Produto'>Sobre</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Requisitos'>Requisitos</a>
 
+<br>
 
+🏗️ **Arquitetura**
+- <a href=''>Modelagem de Dados</a>
+- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Arquitetura-do-Sistema'>Arquitetura do Sistema</a>
 
+<br>
+
+⚙️ **Processo de Desenvolvimento**
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Metodologia-Ágil'>Metodologia Ágil</a>
-
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Fluxo-de-Desenvolvimento'>Fluxo de Desenvolvimento</a>
-
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Controle-de-Versão'>Controle de Versão</a>
 
+<br>
 
-- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Entregáveis-Sprint-1'>Resultados Sprint 1</a>
+📋 **Entregas**
+- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Entregáveis-Sprint-1'>Sprint 1</a>
 
+<br>
 
-- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Garantia-de-Qualidade'>Garantia de Qualidade (QA)</a>
-
+🔄 **DevOps & Qualidade**
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Testes-Unitários'>Testes Unitários</a>
-
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Deploy-Automático'>Deploy Automático</a>
-
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Integração-Contínua-(CI)'>Integração Contínua (CI)</a>
+- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Garantia-de-Qualidade'>Garantia de Qualidade (QA)</a>
