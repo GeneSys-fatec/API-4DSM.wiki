@@ -142,8 +142,3 @@ Sistema Operacional | Ubuntu Server 22.04 LTS
 Infraestrutura | On-premise
 
 ---
-
-<p align="center">
-  Desenvolvido pela <strong>GeneSys</strong> em parceria com a <strong>Tecsus</strong><br>
-  Fatec São José dos Campos - 4º Semestre
-</p>
