@@ -24,6 +24,7 @@
 
 📋 **Entregas**
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Entregáveis-Sprint-1'>Sprint 1</a>
+- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Entregáveis-Sprint-2'>Sprint 2</a>
 
 <br>
 
