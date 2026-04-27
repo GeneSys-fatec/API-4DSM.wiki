@@ -5,6 +5,7 @@ Este documento estabelece as políticas obrigatórias para a inclusão de testes
 A adoção de testes unitários altera o fluxo de planejamento e estimativa de esforço da equipe:
 * **Estimativa de Esforço (Story Points):** O tempo necessário para arquitetar e escrever os testes deve ser obrigatoriamente contabilizado na estimativa da tarefa durante a Sprint Planning.
 * **Definition of Ready (DoR):** Nenhuma tarefa poderá ser iniciada (movida para *In Progress*) se os Critérios de Aceite e Regras de Negócio não estiverem detalhados de forma a permitir a criação de cenários de teste.
+* **Desenvolvimento Orientado a Testes:** O teste nasce antes do código da funcionalidade. O desenvolvedor utiliza a DoR para escrever o teste, que falhará inicialmente, e em seguida desenvolve a lógica da aplicação única e exclusivamente para fazer aquele teste passar.
 
 ## 3. Contrato de Integração (Desenvolvimento e CI/CD)
 Para que a automação orquestrada pela equipe de DevOps funcione sem intervenção manual, estabelece-se um contrato rígido de nomenclatura de arquivos.
@@ -13,20 +14,31 @@ Para que a automação orquestrada pela equipe de DevOps funcione sem intervenç
 * **Ação:** Arquivos fora deste padrão não serão reconhecidos pela esteira de Integração Contínua (CI), resultando na falha automática da validação da tarefa.
 
 ## 4. Orquestração e Portões de Qualidade (Branch Protection)
-A validação do código deixa de ser discricionária e passa a ser regida por regras de proteção de branch (*Branch Protection Rules*) no repositório.
-* **Gatilho de Validação:** A abertura de qualquer Pull Request (PR) direcionado à branch `develop` aciona automaticamente a pipeline de Integração Contínua.
-* **Bloqueio de Merge:** O botão de integração (Merge) é bloqueado por padrão. Ele será habilitado exclusivamente se a esteira de CI compilar o código, executar a suíte de testes unitários em ambiente isolado e retornar sucesso total. Falhas exigem correção imediata pelo autor na branch de origem.
+A validação do código é regida por regras de proteção de branch (Branch Protection Rules) no repositório, rodando em múltiplos momentos:
+
+* **Gatilho de Validação (Pull Request):** A abertura de qualquer PR direcionado à branch develop aciona automaticamente a pipeline. O botão de integração (Merge) é bloqueado por padrão e só habilitado se a esteira retornar sucesso total.
+
+* **Prevenção de Falsos Positivos (Timeouts):** Para evitar testes que "não passam nem dão erro" (como funções assíncronas presas em loop), a pipeline possui limites estritos de tempo. Processos travados são encerrados à força e reprovam o PR.
+
+* **Auditoria de Qualidade (Mutation Testing):** Para garantir que os testes não possuam asserções vazias ou comentadas para enganar o sistema, uma pipeline noturna separada (Nightly Build) executa testes de mutação (ex: Stryker ou Mutmut). Testes que sobreviverem às mutações gerarão débitos técnicos imediatos para a equipe.
 
 ## 5. Auditoria e Revisão de Código (Code Review)
 O processo de revisão humana atua como complemento à automação, focando na qualidade semântica da entrega.
 * **Responsabilidade do Revisor:** O desenvolvedor responsável pelo Code Review assume o papel de auditor. É seu dever verificar se os testes inseridos no PR cobrem de fato os Critérios de Aceitação da tarefa ou se são testes superficiais.
 * **Bloqueio Humano:** A identificação de tarefas sem testes ou com cobertura ineficaz deve ser sinalizada com o status de "Correção/Erro", atuando como um bloqueio formal que impede a aprovação do Pull Request.
 
-## 6. Fluxo de Resolução de Bugs (Fixes)
-A identificação de falhas no sistema em ambientes de homologação ou produção obedece a um novo fluxo de correção guiado por testes:
-1. **Reprodução:** O desenvolvedor deve primeiramente escrever um teste unitário que simule e reproduza a falha reportada (o teste irá falhar).
-2. **Correção:** O código da aplicação é ajustado até que o teste recém-criado seja aprovado (fique verde).
-3. **Prevenção:** O teste é mantido na base de código para garantir que o mesmo erro não sofra regressão em Sprints futuras.
+## 6. Níveis de Correção, Incidentes e Janelas de Deploy
+O momento da correção define o custo financeiro e de esforço para o projeto. O processo força a resolução no nível mais isolado possível:
+
+* **Nível 1 (Local):** Correção feita pelo desenvolvedor antes do commit (Custo Zero).
+
+* **Nível 2 (Pull Request):** Barrado pela pipeline de CI. O erro fica isolado na branch do autor (Custo Baixo).
+
+* **Nível 3 (Branch Principal):** Erro que atinge a `develop`. Aciona-se o protocolo "Stop the Line": a equipe paralisa o desenvolvimento de novas tarefas até que a branch principal seja estabilizada (Custo Alto).
+
+* **Nível 4 (Produção / Hotfix):** Falha em ambiente real. Exige correção com abordagem Test-First: cria-se o teste que reproduz a falha, corrige-se o código e aplica-se o deploy (Custo Altíssimo).
+
+* **Janelas de Deploy (Proteção da Equipe):** Para mitigar o impacto de correções de Nível 4 fora do horário comercial (ex: ter que trabalhar no domingo), integrações críticas e deploys são realizados preferencialmente até quinta-feira. A sexta-feira é reservada para monitoramento e eventuais reversões de PR.
 
 ## 7. Definition of Done (DoD)
 A conclusão de uma funcionalidade está estritamente condicionada à política de qualidade:
