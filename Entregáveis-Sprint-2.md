@@ -1,0 +1,35 @@
+# Sprint 2: 13/04/2026 - 03/05/2026
+
+O projeto baseia-se no desenvolvimento de um sistema de coleta de dados de estações meteorológicas.
+Esse sistema permitirá coletar automaticamente os dados ambientais, armazená-los em banco de dados e apresentá-los por meio de dashboards, relatórios e alertas climáticos para o público. Dessa forma, instituições públicas poderão monitorar condições climáticas em tempo real, identificar riscos e apoiar a tomada de decisões relacionadas à gestão ambiental e prevenção de desastres.
+
+Tendo em vista o MVP, a segunda sprint concentrou-se no desenvolvimento do serviço responsável pelo recebimento dos dados das estações meteorológicas. Além disso, foi implementado um processador de dados encarregado de tratar e normalizar as informações recebidas. Também foram realizadas melhorias na plataforma, incluindo a separação entre acesso público e administrativo, a criação de dashboards em tabelas com opção de exportação nos formatos CSV e XLS, e a implementação de um mapa interativo para visualização das estações.
+
+<br>
+
+## 🎯 Objetivos da Sprint
+O principal objetivo desta sprint foi estruturar o fluxo de recebimento e tratamento dos dados das estações meteorológicas, garantindo sua organização e disponibilidade para visualização.
+
+### Backlog da Sprint
+
+| ID  | Requisito | Prioridade | User Story | Sprint | Story Points |
+|-----|-----------|------------|------------|--------|--------------|
+| US5 | RF03, RF06 | Média | Eu como usuário do sistema, desejo visualizar as métricas das regiões cadastradas, para acompanhar e analisar as condições climáticas de cada local monitorado. | 2 | 8 |
+| US6 | RF03, RF05 | Média | Eu como usuário do sistema, desejo visualizar alertas climáticos gerados automaticamente quando uma medição ultrapassar um limite configurado, para identificar possíveis situações de risco ou desastres naturais. | 2 | 5 |
+| US7 | RF04 | Média | Eu como usuário do sistema, desejo visualizar dashboards com dados organizados por parâmetro e apresentados em gráficos e cards, para analisar variações de temperatura, umidade e outros indicadores climáticos de forma clara e eficiente. | 2 | 8 |
+
+<br>
+
+## ☑️ Entrega
+
+Veja a entrega da primeira sprint a seguir:
+
+<a href=''>Vídeo do Projeto</a>
+
+<br>
+
+## 📈 Métricas do Time
+
+O acompanhamento de atividades, se encontra na imagem adiante, que contém o gráfico Burndown gerado pela equipe, onde o eixo X são os dias trabalhados na sprint e os valores do eixo Y representam as entregas e esforços realizados com o passar do tempo, incluindo as atividades desenvolvidas e seus responsáveis.
+
+---
