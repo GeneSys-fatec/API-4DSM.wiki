@@ -10,6 +10,12 @@ Tendo em vista o MVP, a segunda sprint concentrou-se no desenvolvimento do servi
 ## 🎯 Objetivos da Sprint
 O principal objetivo desta sprint foi estruturar o fluxo de recebimento e tratamento dos dados das estações meteorológicas, garantindo sua organização e disponibilidade para visualização.
 
+- **Receptor de Dados**: O sistema deve receber os dados enviados pelas estações ESP32, validá-los e armazená-los, registrando ao menos o identificador da estação, o parâmetro medido, o valor e data/hora da coleta.
+
+- **Dashboards e Relatórios**: O sistema deve exibir dashboards interativos com os parâmetros meteorológicos em tempo real e gerar ao menos 3 relatórios estatísticos distintos.
+
+- **Controle de Acesso**: Implementação de um sistema de controle de acesso com, no mínimo, dois níveis de usuário - administrador (com acesso total às configurações) e público (com acesso restrito à visualização dos dashboards).
+
 ### Backlog da Sprint
 
 | ID  | Requisito | Prioridade | User Story | Sprint | Story Points |
