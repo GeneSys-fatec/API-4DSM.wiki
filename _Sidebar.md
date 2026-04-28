@@ -18,7 +18,6 @@
 🔄 **Processo de Desenvolvimento**
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Metodologia-Ágil-(Scrum)'>Metodologia Ágil (Scrum)</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Fluxo-de-Desenvolvimento'>Fluxo de Desenvolvimento</a>
-- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Controle-de-Versão'>Controle de Versão</a>
 
 <br>
 
