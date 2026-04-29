@@ -248,3 +248,4 @@ fix[GEN-001]: corrige erro de arredondamento no total
  
 > **Aprovado:** "Aprovado! ✅"
  
+---
