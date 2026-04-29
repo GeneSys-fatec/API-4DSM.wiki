@@ -3,6 +3,18 @@
 Esta é a documentação oficial do **Projeto ClimaSense**, uma solução completa de monitoramento meteorológico desenvolvida pela equipe GeneSys para a empresa Tecsus.
 
 <br>
+ 
+### 🧭 Navegue pela Documentação
+ 
+| Seção | Descrição |
+|---|---|
+| 📦 [Projeto](#) | Sobre o sistema e seus requisitos. |
+| 🏗️ [Arquitetura](#) | Estrutura do sistema e modelagem de dados. |
+| 🔄 [Processo de Desenvolvimento](#) | Metodologia e fluxo de desenvolvimento. |
+| 📋 [Entregas](#) | Resultados por sprint. |
+| ⚙️ [DevOps & Qualidade](#) | QA, testes, CI e deploy automático. |
+ 
+<br>
 
 ## O Problema
 
@@ -29,18 +41,6 @@ Esse sistema permitirá coletar automaticamente os dados ambientais, armazená-l
 - **CRUD completo** de estações, parâmetros, alertas e usuários.
 - **Guia educativo** sobre parâmetros meteorológicos.
 
-<br>
- 
-## 🧭 Navegue pela Documentação
- 
-| Seção | Descrição |
-|---|---|
-| 📦 [Produto](#) | Visão geral, sobre o sistema e requisitos. |
-| 🏗️ [Arquitetura](#) | Estrutura do sistema e modelagem de dados. |
-| 🔄 [Processo de Desenvolvimento](#) | Metodologia, fluxo e controle de versão. |
-| 📋 [Entregas](#) | Resultados por sprint. |
-| ⚙️ [DevOps & Qualidade](#) | QA, testes, CI e deploy automático. |
- 
 ---
 
 <p align="center">
