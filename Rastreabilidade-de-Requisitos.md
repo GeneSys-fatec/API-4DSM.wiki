@@ -1,12 +1,12 @@
-# Guia de Desenvolvimento do Projeto
- 
 Este documento centraliza as diretrizes técnicas e de processo adotadas pela equipe ao longo do desenvolvimento do projeto. Abrange desde a definição e rastreamento de tarefas até os padrões de código, versionamento, fluxo de branches, integração contínua e revisão de código.
  
 Seu objetivo é garantir que todos os membros da equipe trabalhem com consistência, qualidade e rastreabilidade — desde o momento em que uma tarefa é considerada pronta para iniciar até a sua entrega final.
  
 <br>
+
+## Ata de Requisitos
  
-## Requisitos Funcionais
+### Requisitos Funcionais
  
 | ID | Descrição |
 |----|-----------|
@@ -20,7 +20,7 @@ Seu objetivo é garantir que todos os membros da equipe trabalhem com consistên
 | RF08 | **Tutorial Educativo:** Desenvolvimento de um guia explicativo sobre o significado de cada parâmetro meteorológico medido. |
 | RF09 | **Controle de Acesso:** Implementação de um sistema de controle de acesso com, no mínimo, dois níveis de usuário (administrador e público). |
  
-## Requisitos Não Funcionais
+### Requisitos Não Funcionais
  
 | ID | Descrição |
 |----|-----------|
