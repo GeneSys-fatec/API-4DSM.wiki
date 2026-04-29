@@ -3,7 +3,7 @@
 
 <br>
 
-📦 **Produto**
+📦 **Projeto**
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Sobre-o-Produto'>Sobre</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Requisitos-do-Sistema'>Requisitos</a>
 
