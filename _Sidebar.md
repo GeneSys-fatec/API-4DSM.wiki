@@ -29,6 +29,7 @@
 
 ⚙️ **DevOps & Qualidade**
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Testes-Unitários'>Testes Unitários</a>
+- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Testes-de-Integra%C3%A7%C3%A3o'>Testes de Integração</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Deploy-Automático'>Deploy Automático</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Integração-Contínua-(CI)'>Integração Contínua (CI)</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Garantia-de-Qualidade'>Garantia de Qualidade (QA)</a>
