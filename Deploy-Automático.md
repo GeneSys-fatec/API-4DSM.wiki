@@ -135,7 +135,7 @@ Configuração mínima aceitável em cenários com restrição severa de hardwar
  
 | Componente    | RAM (compartilhada) | CPU    | Armazenamento | Sistema Operacional |
 |---------------|---------------------|--------|---------------|---------------------|
-| Receptor MQTT | ~1 GB               | 1 vCPU | —             | RHEL 9              |
+| Receptor HTTP | ~1 GB               | 1 vCPU | —             | RHEL 9              |
 | MongoDB       | ~3 GB               | 1 vCPU | —             | RHEL 9              |
 | **VM Total**  | **4 GB**            | **1 vCPU (compartilhado)** | **50 GB SSD** | — |
  
