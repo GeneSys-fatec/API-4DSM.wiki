@@ -10,7 +10,7 @@ Toda a infraestrutura é orquestrada via **GitHub Actions com self-hosted runner
  
 O banco de dados relacional é de responsabilidade do cliente — a equipe de desenvolvimento entrega apenas o **schema versionado** (DDL com tabelas, índices, constraints, foreign keys e migrations). Toda a gestão de hardware, licenciamento, backup, replicação, disponibilidade e tuning do banco é de responsabilidade do cliente.
  
-O tipo do banco ainda não foi confirmado. A definição do banco é um **pré-requisito técnico** do projeto: queries específicas de PostgreSQL (`ON CONFLICT DO UPDATE`, `JSONB`, window functions com sintaxe PG), o ORM utilizado e os drivers de conexão do Backend dependem diretamente dessa informação. Qualquer alteração no schema fora do processo de migration controlado pela equipe pode causar quebra silenciosa em produção.
+O banco utilizado será o PostgreSQL. A definição do banco é um **pré-requisito técnico** do projeto: queries específicas de PostgreSQL (`ON CONFLICT DO UPDATE`, `JSONB`, window functions com sintaxe PG), o ORM utilizado e os drivers de conexão do Backend dependem diretamente dessa informação. Qualquer alteração no schema fora do processo de migration controlado pela equipe pode causar quebra silenciosa em produção.
  
 **Requisitos mínimos que o banco do cliente deve atender:**
  
