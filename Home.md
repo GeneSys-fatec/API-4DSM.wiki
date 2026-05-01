@@ -1,45 +1,162 @@
 # Bem-vindo ao Projeto ClimaSense!
 
-Esta é a documentação oficial do **Projeto ClimaSense**, uma solução completa de monitoramento meteorológico desenvolvida pela equipe GeneSys para a empresa Tecsus.
+Esta é a documentação oficial do **Projeto ClimaSense**, uma solução completa de monitoramento meteorológico desenvolvida pela equipe GeneSys em parceria com a empresa Tecsus.
 
-<br>
+Aqui você encontrará todas as informações necessárias para entender o funcionamento do produto, seu contexto de negócio, além de diretrizes técnicas para desenvolvimento e processos relacionados a DevOps.
+
+Esta Wiki foi organizada para facilitar o dia a dia da equipe, centralizando informações importantes e orientando novos membros no entendimento do ecossistema, regras e padrões utilizados.
+
+---
  
-### 🧭 Navegue pela Documentação
- 
+### 🧭 Navegação Rápida
+
 | Seção | Descrição |
 |---|---|
-| 📦 [Projeto](#) | Sobre o sistema e seus requisitos. |
-| 🏗️ [Arquitetura](#) | Estrutura do sistema e modelagem de dados. |
-| 🔄 [Processo de Desenvolvimento](#) | Metodologia e fluxo de desenvolvimento. |
-| 📋 [Entregas](#) | Resultados por sprint. |
-| ⚙️ [DevOps & Qualidade](#) | QA, testes, CI e deploy automático. |
+| 📦 [Documentação do Produto](#) | Visão geral do sistema, problema abordado, solução proposta e requisitos funcionais e não funcionais. |
+| 🏗️ [Documentação da Arquitetura](#) | Estrutura técnica do sistema, componentes, fluxo de dados, modelagem, stack tecnológica e rotas. |
+| 🔄 [Documentação do Processo de Desenvolvimento](#) | Metodologia ágil (Scrum), organização das sprints e fluxo de desenvolvimento. |
+| 📋 [Relatório de Entregas](#) | Evolução do projeto com entregas realizadas em cada sprint. |
+| ⚙️ [Documentação de DevOps & Qualidade](#) | Práticas de testes, integração contínua (CI), deploy automático e garantia de qualidade (QA). |
  
-<br>
+---
+### O que você encontrará aqui:
 
-## O Problema
+**📦 Documentação do Produto**
 
-A empresa Tecsus busca expandir suas soluções de IoT para monitoramento ambiental utilizando estações meteorológicas de baixo custo. Entretanto, os dados coletados por essas estações precisam ser recebidos, armazenados, processados e apresentados de forma organizada para que possam gerar informações úteis.
+Nesta seção você entenderá:
 
-Atualmente, há a necessidade de um sistema que centralize esses dados meteorológicos e permita sua análise de maneira acessível, especialmente para órgãos públicos responsáveis pelo monitoramento climático e prevenção de desastres naturais.
+- O contexto do projeto, incluindo o problema de negócio e a solução proposta.
+- As principais funcionalidades do sistema. 
+- O backlog do produto e sua organização.
+- Os requisitos funcionais e não funcionais que guiam o desenvolvimento.
 
-<br>
+---
 
-**💡 A Solução**
+**🏗️ Documentação da Arquitetura**
 
-Para isso, a nossa solução foi desenvolver um Sistema de Coleta de Dados de Estações Meteorológicas, capaz de integrar sensores instalados em estações meteorológicas com uma plataforma web.
+Aqui você encontrará a visão técnica completa do sistema:
 
-Esse sistema permitirá coletar automaticamente os dados ambientais, armazená-los em banco de dados e apresentá-los por meio de dashboards, relatórios e alertas climáticos. Dessa forma, instituições públicas poderão monitorar condições climáticas em tempo real, identificar riscos e apoiar a tomada de decisões relacionadas à gestão ambiental e prevenção de desastres.
+- A modelagem de dados e a descrição das principais tabelas.
+- A arquitetura do sistema com seus componentes e responsabilidades.
+- O fluxo de dados, desde a coleta nas estações até a visualização.
+- O funcionamento do sistema na prática.
+- A stack tecnológica utilizada em cada camada.
+- Documentação das rotas da API.
 
-<br>
- 
-**⚡ Principais Funcionalidades**
- 
-- **Coleta automatizada** de dados meteorológicos via sensores.
-- **Dashboards interativos** com visualização em tempo real.
-- **Alertas automáticos** para parâmetros fora dos limites definidos.
-- **Relatórios analíticos** com estatísticas dos dados coletados.
-- **CRUD completo** de estações, parâmetros, alertas e usuários.
-- **Guia educativo** sobre parâmetros meteorológicos.
+---
+
+
+**🔄 Documentação do Processo de Desenvolvimento**
+
+Nesta seção estão definidos os padrões de trabalho da equipe:
+
+- A metodologia ágil (Scrum) utilizada no projeto.
+- Papéis, cerimônias e artefatos do processo.
+- O fluxo de desenvolvimento com Git Flow.
+- Padrões de: branches, commits, pull requests (PR).
+- Processo completo desde a tarefa até o deploy.
+- Boas práticas de versionamento, organização e segurança.
+
+---
+
+**📋 Relatório de Entregas**
+
+Aqui você pode acompanhar a evolução do projeto:
+
+- Objetivos definidos para cada sprint.
+- Funcionalidades entregues.
+- Resultados alcançados.
+- Progresso incremental da solução.
+
+---
+
+**⚙️ Documentação de DevOps & Qualidade**
+
+Esta seção descreve como garantimos qualidade e confiabilidade:
+
+- Rastreabilidade de requisitos entre backlog e entregas.
+- Estratégias de testes unitários.
+- Processo de Integração Contínua (CI).
+- Estratégia de deploy automático.
+- Práticas de garantia de qualidade (QA).
+- Organização dos ambientes (desenvolvimento, homologação e produção).
+
+---
+
+### 🏗️ Estrutura da Wiki
+
+```text
+Home
+│
+├─ Documentação do Produto
+│   ├─ Sobre
+│   │   ├─ Contexto do Projeto (problema de negócio e solução proposta)
+│   │   ├─ Principais Funcionalidades
+│   │   └─ Backlog do Produto
+│   │
+|   ├─ Requisitos
+│   │   ├─ Requisitos Funcionais
+│   │   └─ Requisitos Não Funcionais
+|   |
+│   └─ Guia de Uso
+│
+├─ Documentação da Arquitetura
+│   ├─ Modelagem de Dados
+│   │   ├─ Diagrama (DER)
+│   │   ├─ Descrição das Tabelas
+│   │   └─ Relacionamentos Resumidos 
+│   │
+│   ├─ Arquitetura do Sistema
+│   │   ├─ Visão Geral
+│   │   ├─ Componentes do Sistema
+|   |   ├─ Fluxo de Dados
+|   |   ├─ Funcionamento na Prática
+│   │   └─ Stack Tecnológica 
+|   |
+│   └─ Documentação das Rotas
+│
+├─ Documentação do Processo de Desenvolvimento
+│   ├─ Metodologia Ágil (Scrum)
+│   │   ├─ Sobre a metodologia
+│   │   ├─ Principais componentes do Scrum (papéis, artefatos, eventos)
+|   |   ├─ Ferramentas de Gestão (Jira, GitHub)
+│   │   └─ Fluxo de Trabalho - Passo a Passo
+│   │
+│   └─ Fluxo de Desenvolvimento
+│       ├─ Estratégia de Branches 
+│       ├─ Padrão de Nomenclatura de Branches
+│       ├─ Padrão de Commits
+│       ├─ Pull Request (PR)
+│       ├─ Fluxo Completo de Desenvolvimento
+│       └─ Boas Práticas
+│
+├─ Relatório de Entregas
+│   ├─ Sprint 1
+│   │   ├─ Objetivos
+│   │   ├─ Funcionalidades Entregues
+|   |   ├─ Resultados
+│   │   └─ Métricas do Time
+|   |
+|   ├─ Sprint 2
+│   │   ├─ Objetivos
+│   │   ├─ Funcionalidades Entregues
+|   |   ├─ Resultados
+│   │   └─ Métricas do Time
+│   │
+│   └─ Sprint 3
+│       ├─ Objetivos
+│       ├─ Funcionalidades Entregues
+|       ├─ Resultados
+│       └─ Métricas do Time
+│
+└─ Documentação de DevOps & Qualidade
+    ├─ Rastreabilidade de Requisitos
+    ├─ Testes Unitários
+    ├─ Deploy Automático
+    ├─ Integração Contínua (CI)
+    └─ Garantia de Qualidade (QA)
+
+```
 
 ---
 
