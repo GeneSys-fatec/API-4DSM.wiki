@@ -14,9 +14,9 @@ Esta Wiki foi organizada para facilitar o dia a dia da equipe, centralizando inf
 |---|---|
 | 📦 [Documentação do Produto](#) | Visão geral do sistema, problema abordado, solução proposta e requisitos funcionais e não funcionais. |
 | 🏗️ [Documentação da Arquitetura](#) | Estrutura técnica do sistema, componentes, fluxo de dados, modelagem, stack tecnológica e rotas. |
-| 🔄 [Documentação do Processo de Desenvolvimento](#) | Metodologia ágil (Scrum), organização das sprints e fluxo de desenvolvimento. |
+| 🔄 [Processo de Desenvolvimento](#) | Metodologia ágil (Scrum), organização das sprints e fluxo de desenvolvimento. |
 | 📋 [Relatório de Entregas](#) | Evolução do projeto com entregas realizadas em cada sprint. |
-| ⚙️ [Documentação de DevOps & Qualidade](#) | Práticas de testes, integração contínua (CI), deploy automático e garantia de qualidade (QA). |
+| ⚙️ [DevOps & Qualidade](#) | Práticas de testes, integração contínua (CI), deploy automático e garantia de qualidade (QA). |
  
 ---
 ### O que você encontrará aqui:
