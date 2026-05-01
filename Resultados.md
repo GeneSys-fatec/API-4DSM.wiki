@@ -1,1 +1,0 @@
-# 💡 Resultados e Entregáveis do Projeto
