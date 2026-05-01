@@ -41,8 +41,6 @@ https://github.com/user-attachments/assets/93f02b11-dfcb-48b9-93b7-7417d125a320
 
 **Processador de Dados**
 
-<img width="1305" height="757" alt="Processador de Dados" src="https://github.com/user-attachments/assets/b419a5ee-98c2-45c8-9b9b-84194e350de2" />
-
 **:link: Clique no link abaixo para visualizar mais detalhes sobre o Processador de Dados:**
 > [Processador de Dados](https://github.com/GeneSys-fatec/API-4DSM-PROCESSADOR-DADOS/tree/develop)
 
