@@ -1,33 +1,33 @@
-🏠 **Início**
-- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki'>Início</a>
+🏠 **Home**
+- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki'>Home</a>
 
 <br>
 
-📦 **Projeto**
+📦 **Documentação do Produto**
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Sobre-o-Produto'>Sobre</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Requisitos-do-Sistema'>Requisitos</a>
 
 <br>
 
-🏗️ **Arquitetura**
+🏗️ **Documentação da Arquitetura**
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Modelagem-de-Dados'>Modelagem de Dados</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Arquitetura-do-Sistema'>Arquitetura do Sistema</a>
 
 <br>
 
-🔄 **Processo de Desenvolvimento**
+🔄 **Documentação do Processo de Desenvolvimento**
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Metodologia-Ágil-(Scrum)'>Metodologia Ágil (Scrum)</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Fluxo-de-Desenvolvimento'>Fluxo de Desenvolvimento</a>
 
 <br>
 
-📋 **Entregas**
+📋 **Relatório de Entregas**
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Entregáveis-Sprint-1'>Sprint 1</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Entregáveis-Sprint-2'>Sprint 2</a>
 
 <br>
 
-⚙️ **DevOps & Qualidade**
+⚙️ **Documentação de DevOps & Qualidade**
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Rastreabilidade-de-Requisitos'>Rastreabilidade de Requisitos</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Testes-Unitários'>Testes Unitários</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Testes-de-Integra%C3%A7%C3%A3o'>Testes de Integração</a>
