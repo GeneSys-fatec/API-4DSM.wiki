@@ -17,7 +17,7 @@
 
 <br>
 
-🔄 **Documentação do Processo de Desenvolvimento**
+🔄 **Processo de Desenvolvimento**
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Metodologia-Ágil-(Scrum)'>Metodologia Ágil (Scrum)</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Fluxo-de-Desenvolvimento'>Fluxo de Desenvolvimento</a>
 
@@ -29,7 +29,7 @@
 
 <br>
 
-⚙️ **Documentação de DevOps & Qualidade**
+⚙️ **DevOps & Qualidade**
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Rastreabilidade-de-Requisitos'>Rastreabilidade de Requisitos</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Testes-Unitários'>Testes Unitários</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Deploy-Automático'>Deploy Automático</a>
