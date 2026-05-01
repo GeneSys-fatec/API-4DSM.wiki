@@ -28,14 +28,37 @@ O principal objetivo desta sprint foi estruturar o fluxo de recebimento e tratam
 
 ## ☑️ Entrega
 
-Veja a entrega da primeira sprint a seguir:
+Veja a entrega da segunda sprint a seguir:
 
-<a href=''>Vídeo do Projeto</a>
+**Receptor de Dados**
+
+https://github.com/user-attachments/assets/93f02b11-dfcb-48b9-93b7-7417d125a320
+
+**:link: Clique no link abaixo para visualizar mais detalhes sobre o Receptor de Dados:**
+> [Receptor de Dados](https://github.com/GeneSys-fatec/API-4DSM-RECEPTOR-DADOS/tree/develop)
+
+<br>
+
+**Processador de Dados**
+
+<img width="1305" height="757" alt="Processador de Dados" src="https://github.com/user-attachments/assets/b419a5ee-98c2-45c8-9b9b-84194e350de2" />
+
+**:link: Clique no link abaixo para visualizar mais detalhes sobre o Processador de Dados:**
+> [Processador de Dados](https://github.com/GeneSys-fatec/API-4DSM-PROCESSADOR-DADOS/tree/develop)
+
+<br>
+
+**MVP da Sprint 2**
+
+> <a href='https://youtu.be/mbkQFutfMhY'>Vídeo do Projeto</a>
 
 <br>
 
 ## 📈 Métricas do Time
 
 O acompanhamento de atividades, se encontra na imagem adiante, que contém o gráfico Burndown gerado pela equipe, onde o eixo X são os dias trabalhados na sprint e os valores do eixo Y representam as entregas e esforços realizados com o passar do tempo, incluindo as atividades desenvolvidas e seus responsáveis.
+
+<img width="1544" height="724" alt="image" src="https://github.com/user-attachments/assets/73c7e2cf-b947-4a3b-b0ca-6b5440722ce0" />
+
 
 ---
