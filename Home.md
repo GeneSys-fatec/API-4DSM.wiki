@@ -12,11 +12,11 @@ Esta Wiki foi organizada para facilitar o dia a dia da equipe, centralizando inf
 
 | Seção | Descrição |
 |---|---|
-| 📦 [Documentação do Produto](#) | Visão geral do sistema, problema abordado, solução proposta e requisitos funcionais e não funcionais. |
-| 🏗️ [Documentação da Arquitetura](#) | Estrutura técnica do sistema, componentes, fluxo de dados, modelagem, stack tecnológica e rotas. |
-| 🔄 [Processo de Desenvolvimento](#) | Metodologia ágil (Scrum), organização das sprints e fluxo de desenvolvimento. |
-| 📋 [Relatório de Entregas](#) | Evolução do projeto com entregas realizadas em cada sprint. |
-| ⚙️ [DevOps & Qualidade](#) | Práticas de testes, integração contínua (CI), deploy automático e garantia de qualidade (QA). |
+| 📦 [O Produto](#) | Visão geral do sistema, problema abordado, solução proposta, requisitos funcionais e não funcionais e guia de uso. |
+| 🏗️ [A Arquitetura](#) | Estrutura técnica do sistema, componentes, fluxo de dados, modelagem, stack tecnológica e rotas. |
+| 🔄 [O Processo](#) | Metodologia ágil (Scrum), organização das sprints e fluxo de desenvolvimento. |
+| 📋 [As Entregas](#) | Evolução do projeto com entregas realizadas em cada sprint. |
+| ⚙️ [DevOps](#) | Práticas de testes, integração contínua (CI), deploy automático e garantia de qualidade (QA). |
  
 ---
 ### O que você encontrará aqui:
@@ -29,6 +29,7 @@ Nesta seção você entenderá:
 - As principais funcionalidades do sistema. 
 - O backlog do produto e sua organização.
 - Os requisitos funcionais e não funcionais que guiam o desenvolvimento.
+- Guia de uso do sistema.
 
 ---
 
