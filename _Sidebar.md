@@ -13,7 +13,7 @@
 🏗️ **Documentação da Arquitetura**
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Modelagem-de-Dados'>Modelagem de Dados</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Arquitetura-do-Sistema'>Arquitetura do Sistema</a>
-- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Documentação-de-Rotas'>Documentação de Rotas</a>
+- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Documentação-de-Rotas'>Documentação das Rotas</a>
 
 <br>
 
