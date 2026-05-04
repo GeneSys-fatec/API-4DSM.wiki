@@ -39,7 +39,7 @@ Armazena os dados brutos recebidos pelo Receptor. Atua como **buffer entre a ing
 Responsável pela etapa de transformação. 
 Em intervalos regulares, busca os dados brutos no MongoDB, **valida, normaliza e estrutura** as medições em formato relacional e as persiste no PostgreSQL. É aqui que ocorre a limpeza e a preparação dos dados para consumo.
  
-**Tecnologias:** Node.js · TCP/IP
+**Tecnologias:** Python · TCP/IP
  
 ---
  
@@ -134,7 +134,7 @@ Hardware | ESP32 + Sensores Meteorológicos
 Comunicação (Estação → Sistema) | HTTP
 Receptor de Dados | Python
 Banco de Dados Brutos | MongoDB
-Processador de Dados | Node.js
+Processador de Dados | Python
 Banco de Dados Tratados | PostgreSQL
 Back-end | Node.js + TypeScript
 Front-end | React + TypeScript
