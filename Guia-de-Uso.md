@@ -61,6 +61,9 @@ O sistema possui um menu lateral com seções como Estações, Parâmetros, Admi
 4. Utilize filtros para ajustar o período de exibição. Nota: Visitantes podem apenas visualizar os dados.
 5. Os dados podem ser exportados para planilhas e para o formato CSV.
 
+![Dashboard Gráfico](https://github.com/user-attachments/assets/d3c0d66e-eda4-411c-88e8-5d591df37385)
+![Dashboard Tabela](https://github.com/user-attachments/assets/9a96c55c-76cb-4277-ade5-686c809aa299)
+
 ---
 
 ### Manual de Instalação
