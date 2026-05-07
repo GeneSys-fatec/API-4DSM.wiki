@@ -3,50 +3,6 @@ Este documento centraliza as diretrizes técnicas e de processo adotadas pela eq
 Seu objetivo é garantir que todos os membros da equipe trabalhem com consistência, qualidade e rastreabilidade — desde o momento em que uma tarefa é considerada pronta para iniciar até a sua entrega final.
  
 <br>
-
-## Ata de Requisitos
- 
-### Requisitos Funcionais
- 
-| ID | Descrição |
-|----|-----------|
-| RF01 | **Modelo de Dados Dinâmico:** Capacidade de receber e registrar estações meteorológicas equipadas com diversos tipos de sensores. |
-| RF02 | **CRUD para Estações, Parâmetros, Alertas e Usuários:** Funcionalidades completas de criação, leitura, atualização e exclusão. |
-| RF03 | **Recepção de Dados:** Processamento e armazenamento dos dados enviados pelas estações meteorológicas. |
-| RF04 | **Dashboards e Relatórios:** Visualização interativa dos parâmetros meteorológicos e geração de pelo menos 3 relatórios estatísticos distintos. |
-| RF05 | **Geração de Alertas:** Criação automática de notificações baseadas em condições meteorológicas específicas. |
-| RF06 | **Desenvolvimento de Datalogger:** Implementação de um datalogger para registrar dados em uma estação meteorológica. |
-| RF07 | **Montagem de Estação Meteorológica:** Construção física de uma estação meteorológica com os componentes necessários. |
-| RF08 | **Tutorial Educativo:** Desenvolvimento de um guia explicativo sobre o significado de cada parâmetro meteorológico medido. |
-| RF09 | **Controle de Acesso:** Implementação de um sistema de controle de acesso com, no mínimo, dois níveis de usuário (administrador e público). |
- 
-### Requisitos Não Funcionais
- 
-| ID | Descrição |
-|----|-----------|
-| RNF01 | **Experiência do Usuário (UX):** Os dashboards devem possuir design que priorize usabilidade, clareza das informações e boa experiência visual para facilitar a análise dos dados meteorológicos. |
-| RNF02 | **Documentação de APIs:** Documentação detalhada de todas as rotas da API, incluindo descrição dos endpoints, parâmetros e exemplos de requisição e resposta. |
-| RNF03 | **Pipeline de Integração Contínua (CI):** Implementação de pipeline para automatizar testes, validações e verificação de qualidade do código durante o desenvolvimento. |
-| RNF04 | **Deploy Automatizado:** Implementação de processo de deploy automatizado adaptado às necessidades de órgãos públicos, garantindo eficiência, escalabilidade e conformidade com padrões e infraestruturas governamentais. |
- 
-<br>
- 
-## Backlog do Produto
- 
-| ID | RF | Prioridade | User Story | Estimativa | Sprint | Critérios de Aceitação |
-|----|----|------------|------------|------------|--------|------------------------|
-| US1 | RF09 | Alta | Eu como administrador, desejo realizar login na área administrativa do sistema, para acessar e gerenciar as funcionalidades administrativas da plataforma, garantindo que apenas usuários autorizados possam realizar alterações no sistema. | 13 | 1 | O sistema deve possuir uma área administrativa restrita, acessível apenas por administradores autenticados; O administrador deve conseguir realizar login informando usuário e senha válidos (por e-mail); O sistema deve validar as credenciais antes de permitir o acesso; Caso as credenciais estejam incorretas, deve exibir mensagem de erro; O site público deve permanecer acessível sem autenticação. |
-| US2 | RF01, RF02, RF07 | Alta | Eu como administrador, desejo cadastrar estações meteorológicas, para registrar os locais de coleta de dados climáticos. | 8 | 1 | O administrador deve conseguir cadastrar uma estação; O cadastro deve conter pelo menos nome e localização; O sistema deve permitir editar e remover estações; Todas as estações cadastradas devem ser listadas no sistema. |
-| US3 | RF01, RF02 | Alta | Eu como administrador, desejo configurar parâmetros meteorológicos e seus limites, para definir quais variáveis ambientais serão monitoradas e identificar condições climáticas de risco. | 8 | 1 | O administrador deve conseguir definir limites para parâmetros; O limite deve possuir valor mínimo ou máximo; O sistema deve permitir editar ou remover limites configurados. |
-| US4 | RF02, RF09 | Alta | Eu como administrador, desejo cadastrar novos administradores no sistema para permitir que outros usuários autorizados possam gerenciar a plataforma. | 8 | 1 | O administrador deve conseguir cadastrar um novo administrador; O cadastro deve conter pelo menos nome, e-mail e senha; O sistema deve validar se o e-mail já está cadastrado; Após o cadastro, o novo administrador deve conseguir acessar a área administrativa. |
-| US5 | RF03, RF06 | Média | Eu como usuário do sistema, desejo visualizar as métricas das regiões cadastradas, para acompanhar e analisar as condições climáticas de cada local monitorado. | 8 | 2 | Todos os usuários devem conseguir visualizar as estações cadastradas; A listagem deve apresentar nome e localização; Deve existir opção de visualizar os sensores vinculados à estação; A lista deve possuir paginação ou busca por nome. |
-| US6 | RF03, RF05 | Média | Eu como usuário do sistema, desejo visualizar alertas climáticos gerados automaticamente quando uma medição ultrapassar um limite configurado, para identificar possíveis situações de risco. | 5 | 2 | O sistema deve gerar um alerta automaticamente quando um limite for ultrapassado; Os usuários devem conseguir visualizar os alertas; Cada alerta deve conter parâmetro, valor medido e data/hora; O sistema deve manter um histórico de alertas. |
-| US7 | RF04 | Média | Eu como usuário do sistema, desejo visualizar dashboards com dados organizados por parâmetro e apresentados em gráficos e cards, para analisar variações climáticas de forma clara e eficiente. | 8 | 2 | O sistema deve apresentar dashboards com gráficos das medições; O usuário deve visualizar dados organizados por parâmetro; O sistema deve permitir visualização por estação; Os dados devem poder ser exibidos em gráficos ou cards; O usuário deve conseguir filtrar por período. |
-| US8 | RF08 | Baixa | Eu como usuário do sistema, desejo visualizar guias explicativos sobre os parâmetros meteorológicos, para entender o significado das medições apresentadas. | 5 | 3 | O sistema deve apresentar explicações sobre os parâmetros; Cada parâmetro deve possuir descrição e unidade de medida; O conteúdo deve ser acessível a todos os usuários. |
-| US9 | RF04 | Baixa | Eu como administrador, desejo gerar relatórios com dados meteorológicos coletados pelo sistema, para analisar informações climáticas e apoiar tomadas de decisão. | 5 | 3 | O sistema deve permitir a geração de relatórios com os dados coletados; Os relatórios devem ser organizados por parâmetro meteorológico; O administrador deve conseguir filtrar por estação e período; O relatório deve ser estruturado e permitir visualização ou exportação. |
-| US10 | RF02 | Baixa | Eu como administrador, desejo editar meu perfil administrativo para manter minhas informações atualizadas no sistema. | 5 | 3 | O administrador deve conseguir visualizar seus dados cadastrados; O sistema deve permitir alterar nome, e-mail ou senha; O sistema deve validar os dados antes de salvar; Após a atualização, os novos dados devem ser armazenados. |
- 
-<br>
  
 ## DoR e DoD
  
