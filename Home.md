@@ -10,13 +10,28 @@ Esta Wiki foi organizada para facilitar o dia a dia da equipe, centralizando inf
  
 ### 🧭 Navegação Rápida
 
-| Seção | Descrição |
-|-------|-----------|
-| 📦 [Documentação do Produto](#) | Visão geral do sistema, problema abordado, solução proposta, requisitos funcionais e não funcionais e guia de uso. |
-| 🏗️ [Documentação da Arquitetura](#) | Estrutura técnica do sistema, componentes, fluxo de dados, modelagem, stack tecnológica e rotas. |
-| 🔄 [Processo de Desenvolvimento](#) | Metodologia ágil (Scrum), organização das sprints e fluxo de desenvolvimento. |
-| 📋 [Relatório de Entregas](#) | Evolução do projeto com entregas realizadas em cada sprint. |
-| ⚙️ [DevOps & Qualidade](#) | Práticas de testes, integração contínua (CI), deploy automático e garantia de qualidade (QA). |
+**:link: Repositórios** 
+> [Repositório do Backend](https://github.com/GeneSys-fatec/API-4DSM-BACKEND/tree/master)
+
+> [Repositório do Frontend](https://github.com/GeneSys-fatec/API-4DSM-FRONTEND/tree/master)
+
+> [Repositório do Receptor de Dados](https://github.com/GeneSys-fatec/API-4DSM-RECEPTOR-DADOS)
+
+> [Repositório do Processador de Dados](https://github.com/GeneSys-fatec/API-4DSM-PROCESSADOR-DADOS/tree/master)
+
+<br>
+
+**:link: Rotas** 
+> [Documentação das Rotas](https://github.com/GeneSys-fatec/API-4DSM/wiki/Documentação-das-Rotas)
+
+<br>
+
+**:link: DevOps** 
+> [Sobre os Testes Unitários](https://github.com/GeneSys-fatec/API-4DSM/wiki/Testes-Unitários)
+
+> [Sobre o Deploy Automático](https://github.com/GeneSys-fatec/API-4DSM/wiki/Deploy-Automático)
+
+> [Sobre o Fluxo de Desenvolvimento](https://github.com/GeneSys-fatec/API-4DSM/wiki/Fluxo-de-Desenvolvimento)
  
 ---
 ### O que você encontrará aqui:
