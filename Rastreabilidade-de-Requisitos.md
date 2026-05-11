@@ -4,32 +4,6 @@ Seu objetivo é garantir que todos os membros da equipe trabalhem com consistên
  
 <br>
  
-## DoR e DoD
- 
-### DoR - Definition of Ready
- 
-Uma tarefa só pode ser iniciada quando atender a todos os critérios abaixo. Esses critérios garantem que o time não comece o desenvolvimento com informações incompletas ou ambíguas.
- 
-- História escrita no formato: *"Como [tipo de usuário], quero [funcionalidade], para [benefício]"*.
-- Regras de negócio claras e documentadas.
-- Mockups ou fluxos de UX disponíveis (quando aplicável).
-- Dados de teste definidos.
-- Estimada pela equipe (Story Points atribuídos).
-- Critérios de aceitação definidos.
-
-### DoD — Definition of Done
- 
-Uma tarefa só é considerada concluída quando atender a todos os critérios abaixo. Nenhuma entrega deve ser marcada como **Done** sem que estes pontos tenham sido verificados.
- 
-- Código revisado e integrado à branch `develop`.
-- Testes unitários escritos e aprovados.
-- Critérios de aceitação atendidos.
-- Regras de negócio respeitadas.
-- Interface implementada conforme mockups.
-- Documentação atualizada.
-
-<br>
- 
 ## 1. Criação de Tasks e Épicos
  
 **Objetivo:** Rastrear o trabalho no nível de execução, incluindo histórias e épicos.
