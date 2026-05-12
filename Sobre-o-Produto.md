@@ -4,7 +4,7 @@ O ClimaSense é uma plataforma de monitoramento meteorológico de baixo custo vo
 
 A solução integra dispositivos via protocolos IoT, transmitindo os dados coletados a um servidor responsável pela recepção, persistência e processamento das informações. Os dados são disponibilizados em uma aplicação web com dashboards interativos, relatórios analíticos e um sistema de alertas. O acesso à plataforma é gerenciado por meio de dois níveis de usuário — administrador, responsável pela configuração e gestão do sistema, e usuário público, com acesso restrito à visualização das informações. 
 
-A solução oferece suporte à tomada de decisão de órgãos públicos no monitoramento climático em tempo real, na identificação de riscos ambientais e na gestão preventiva de desastres naturais.
+A solução oferece suporte à tomada de decisão de **Órgãos Públicos** no monitoramento climático em tempo real, na identificação de riscos ambientais e na gestão preventiva de desastres naturais.
 
 <br>
 
@@ -15,8 +15,8 @@ O sistema ClimaSense tem como objetivo principal:
 - Monitorar condições meteorológicas em tempo real através de estações distribuídas.
 - Prevenir acidentes relacionados ao clima através de alertas automatizados.
 - Proteger populações em áreas de risco com informações precisas e tempestivas.
-- Educar estudantes do ensino médio sobre meteorologia através de guias interativos.
 - Apoiar a tomada de decisão de órgãos públicos no monitoramento climático e na gestão preventiva de desastres naturais.
+- Disponibilizar um guia educativo sobre parâmetros meteorológicos como recurso complementar de conscientização e capacitação.
 
 <br>
 
@@ -36,7 +36,7 @@ O sistema ClimaSense tem como objetivo principal:
 ### 1. Monitoramento em Tempo Real
  
 - Coleta automática e contínua de dados provenientes de múltiplas estações meteorológicas.
-- Visualização de parâmetros ambientais: temperatura, umidade, pressão atmosférica, pluviometria, velocidade e direção do vento, e qualidade do solo.
+- Visualização de parâmetros ambientais: temperatura, umidade, pressão atmosférica, pluviometria, velocidade e direção do vento.
 - Dashboards interativos com gráficos de linha e em tabelas.
 - Análises estatísticas automáticas por período: média, máxima e mínima.
 - Filtros por período (últimas 24h, semana, mês ou intervalo personalizado), por estação e por parâmetro meteorológico.
@@ -44,14 +44,13 @@ O sistema ClimaSense tem como objetivo principal:
 
 ### 2. Hardware — Estações Meteorológicas Físicas
  
-- Dispositivos baseados em **ESP32**, coletando dados 24 horas por dia, 7 dias por semana
+- Dispositivos baseados em **ESP32**, coletando dados 24 horas por dia, 7 dias por semana.
 - Cada estação é equipada com sensores de:
-  - **Temperatura** (termômetro digital)
-  - **Umidade do ar** (higrômetro)
-  - **Pressão atmosférica** (barômetro)
-  - **Pluviometria** (pluviômetro)
-  - **Velocidade e direção do vento** (anemômetro)
-  - **Condições do solo** (sensor de solo)
+  - **Temperatura** (termômetro digital).
+  - **Umidade do ar** (higrômetro).
+  - **Pressão atmosférica** (barômetro).
+  - **Pluviometria** (pluviômetro).
+  - **Velocidade e direção do vento** (anemômetro).
 - Transmissão automática via **WiFi** com instalação simplificada (menos de 10 minutos por estação).
 
 ### 3. Coleta e Armazenamento de Dados
@@ -85,8 +84,7 @@ O sistema ClimaSense tem como objetivo principal:
 
 ### 7. Dashboards Interativos
  
-- Visualização por estação: gráficos detalhados de evolução temporal com seleção de parâmetro e período.
-- Exportação dos dados em **CSV** e **XLS** para uso em documentos oficiais.
+- Visualização por estação: tabelas e gráficos detalhados de evolução temporal com seleção de parâmetro e período.
 
 ### 8. Autenticação e Gestão de Usuários
  
@@ -97,10 +95,18 @@ O sistema ClimaSense tem como objetivo principal:
 
 ### 9. Guia Educativo sobre Parâmetros Meteorológicos
  
-- Guias explicativos interativos para cada parâmetro monitorado pelo sistema.
+- Guias explicativos para cada parâmetro monitorado pelo sistema.
 - Conteúdo estruturado por seção: definição, método de medição, unidades utilizadas, impactos na natureza e na sociedade, e riscos em condições extremas.
 - Linguagem acessível e alinhada ao currículo do ensino médio.
 - Conexão direta com os dados reais exibidos nas dashboards, tornando o aprendizado contextualizado.
 - Público-alvo: estudantes de 14 a 18 anos.
+
+### 10. Relatórios Analíticos
+
+- Geração de pelo menos três relatórios distintos para análise dos dados coletados.
+- Relatório de histórico de medições por estação, parâmetro e período.
+- Relatório de ocorrência e frequência de alertas disparados.
+- Relatório comparativo entre estações meteorológicas.
+- Exportação dos relatórios em CSV e XLS para uso em documentos oficiais.
 
 ---
