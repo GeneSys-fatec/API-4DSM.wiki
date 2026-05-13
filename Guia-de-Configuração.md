@@ -75,7 +75,7 @@ npm run dev
  
 O servidor estará disponível em `http://localhost:3000` por padrão.
  
----
+<br>
  
 ## 3. Frontend
  
@@ -110,7 +110,7 @@ Após iniciar, o terminal exibirá um endereço local (ex: `http://localhost:517
  
 > ℹ️ O Frontend depende do Backend em execução para funcionar corretamente. Certifique-se de que o Backend está rodando antes de acessar a aplicação.
  
----
+<br>
  
 ## 4. Receptor de Dados
  
@@ -204,7 +204,7 @@ $env:PYTHONPATH = "src"; python -m pytest -v
 curl http://localhost:5000/health
 ```
  
----
+<br>
  
 ## 5. Processador de Dados
  
@@ -269,7 +269,7 @@ O scheduler executa o processamento automaticamente a cada **2 minutos** por pad
  
 Para ajustar o intervalo, altere a variável `SCHEDULER_INTERVAL_MS` no arquivo `config.py`.
  
----
+<br>
  
 ## 6. Integração Contínua (CI)
  
@@ -329,7 +329,7 @@ jobs:
  
 > ℹ️ O pipeline utiliza **self-hosted runners** instalados nos servidores on-premise, garantindo que os testes rodem no mesmo ambiente de produção.
  
----
+<br>
  
 ## 7. Deploy Automático
  
@@ -368,7 +368,7 @@ Para reduzir o risco de incidentes fora do horário comercial, a equipe adota a 
 - A **sexta-feira** é reservada para monitoramento e eventuais reversões de PR.
 > ℹ️ Essa política protege a equipe de ter que realizar correções emergenciais no fim de semana.
  
----
+<br>
  
 ## 8. Testes Unitários
  
