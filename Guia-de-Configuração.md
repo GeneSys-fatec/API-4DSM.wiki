@@ -13,6 +13,7 @@ Este guia reúne todas as instruções necessárias para configurar, instalar e 
 - [5. Processador de Dados](#5-processador-de-dados)
 - [6. Integração Contínua (CI)](#6-integração-contínua-ci)
 - [7. Deploy Automático](#7-deploy-automático)
+- [8. Testes Unitários](#8-testes-unitários)
 
 <br>
  
@@ -366,5 +367,77 @@ Para reduzir o risco de incidentes fora do horário comercial, a equipe adota a 
 - Deploys críticos e integrações são realizados preferencialmente **até quinta-feira**.
 - A **sexta-feira** é reservada para monitoramento e eventuais reversões de PR.
 > ℹ️ Essa política protege a equipe de ter que realizar correções emergenciais no fim de semana.
+ 
+---
+ 
+## 8. Testes Unitários
+ 
+Os testes unitários são obrigatórios para toda funcionalidade desenvolvida. Nenhum código é integrado à branch principal sem comprovação técnica de funcionamento e sem garantia de que lógicas anteriores não foram quebradas.
+ 
+### 8.1 Nomenclatura de Arquivos
+ 
+O pipeline de CI identifica os arquivos de teste automaticamente pela nomenclatura. Arquivos fora do padrão **não serão reconhecidos** e causarão falha automática na validação.
+ 
+| Ecossistema | Padrão obrigatório | Exemplo |
+|---|---|---|
+| **Node.js / TypeScript** | Sufixo `.test.ts` | `auth.service.test.ts` |
+| **Python** | Prefixo `test_*.py` | `test_receptor.py` |
+ 
+### 8.2 Executar Testes Localmente
+ 
+**Node.js / TypeScript (Backend):**
+```bash
+npm run test:unit
+```
+ 
+**Python (Receptor de Dados):**
+```bash
+# Ative o ambiente virtual antes de rodar
+$env:PYTHONPATH = "src"; python -m pytest -v
+```
+ 
+**Python (Processador de Dados):**
+```bash
+# Ative o ambiente virtual antes de rodar
+python -m pytest -v
+```
+ 
+### 8.3 Portões de Qualidade (Quality Gates)
+ 
+A validação do código ocorre em múltiplos momentos do pipeline:
+ 
+| Momento | Gatilho | Comportamento |
+|---|---|---|
+| **Pull Request** | Abertura ou atualização de PR para `develop` | Pipeline executa automaticamente; merge bloqueado até sucesso total |
+| **Timeout** | Testes presos em loop ou funções assíncronas travadas | Processo encerrado à força; PR reprovado automaticamente |
+| **Nightly Build** | Pipeline noturna separada | Executa mutation testing (Stryker / Mutmut) para detectar asserções vazias ou comentadas |
+ 
+> ⚠️ Testes que sobreviverem às mutações da Nightly Build geram **débitos técnicos imediatos** para a equipe.
+ 
+### 8.4 Níveis de Correção
+ 
+O custo de uma correção aumenta proporcionalmente ao nível em que o erro é encontrado. O processo é desenhado para forçar a resolução no nível mais isolado possível.
+ 
+| Nível | Onde | Custo | Ação |
+|---|---|---|---|
+| **1 — Local** | Antes do commit | Zero | Desenvolvedor corrige antes de commitar |
+| **2 — Pull Request** | Barrado pelo CI | Baixo | Erro fica isolado na branch do autor |
+| **3 — Branch Principal** | Atinge a `develop` | Alto | Protocolo **Stop the Line**: equipe paralisa novas tarefas até estabilizar a branch |
+| **4 — Produção** | Falha em ambiente real | Altíssimo | Abordagem **Test-First**: cria-se o teste que reproduz a falha, corrige-se o código, aplica o deploy |
+ 
+### 8.5 Responsabilidades no Code Review
+ 
+O revisor do PR atua como **auditor de qualidade**, verificando se os testes cobrem de fato os Critérios de Aceitação da tarefa — não apenas se o pipeline passou. PRs com testes superficiais ou sem cobertura adequada devem ser sinalizados como **"Correção/Erro"**, bloqueando o merge formalmente.
+ 
+### 8.6 Definition of Done (DoD)
+ 
+Uma tarefa só é considerada **concluída** quando:
+ 
+- A lógica de negócio foi entregue.
+- Os testes unitários correspondentes foram entregues junto.
+- O pipeline de CI aprovado automaticamente.
+- O code review humano foi concluído.
+
+> ℹ️ Estimativas de esforço (Story Points) devem incluir o tempo de escrita dos testes. Nenhuma tarefa pode ser iniciada sem Critérios de Aceite detalhados o suficiente para permitir a criação de cenários de teste (DoR).
  
 ---
