@@ -118,12 +118,12 @@ Configuração obrigatória para este projeto, garantindo isolamento total de fa
  
 | VM  | Componente           | RAM   | CPU          | Armazenamento | Sistema Operacional | Restrições                                               |
 |-----|----------------------|-------|--------------|---------------|---------------------|----------------------------------------------------------|
-| 1   | Receptor MQTT        | 4 GB  | 1 vCPU       | 30 GB SSD     | RHEL 9              | Expõe apenas porta MQTT para as estações                 |
+| 1   | Receptor HTTP        | 2 GB  | 1 vCPU       | 10 GB SSD     | RHEL 9              | Expõe apenas porta HTTP para as estações                 |
 | 2   | MongoDB              | 4 GB  | 1 vCPU       | 50 GB SSD     | RHEL 9              | Acessível apenas pelas VMs do Receptor e do Processador  |
-| 3   | Processador de Dados | 4 GB  | 1 vCPU       | 30 GB SSD     | RHEL 9              | Acessa MongoDB e banco do cliente; sem exposição externa |
+| 3   | Processador de Dados | 2 GB  | 1 vCPU       | 20 GB SSD     | RHEL 9              | Acessa MongoDB e banco do cliente; sem exposição externa |
 | 4   | Back-end API         | 4 GB  | 1 vCPU       | 30 GB SSD     | RHEL 9              | Acessa banco do cliente; expõe API apenas para o Frontend|
-| 5   | Front-end            | 4 GB  | 1 vCPU       | 30 GB SSD     | RHEL 9              | Única VM com acesso público                              |
-| —   | **Total**            | **20 GB** | **5 vCPUs** | **170 GB SSD** | —                  | —                                                        |
+| 5   | Front-end            | 4 GB  | 1 vCPU       | 10 GB SSD     | RHEL 9              | Única VM com acesso público                              |
+| —   | **Total**            | **16 GB** | **5 vCPUs** | **120 GB SSD** | —                  | —                                                        |
  
 > O MongoDB recebe 50 GB de armazenamento (acima do mínimo de 30 GB) por ser o componente com maior pressão de disco — acumula documentos temporários das estações antes do processamento. Todos os demais componentes operam com o mínimo de 30 GB.
  
