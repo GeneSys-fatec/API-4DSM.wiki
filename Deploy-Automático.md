@@ -34,26 +34,7 @@ A capacidade máxima suportada pela infraestrutura atual não foi mensurada form
  
 O sistema deve manter disponibilidade uniforme independentemente da região de acesso — não é aceitável que o serviço esteja disponível em uma região e indisponível em outra simultaneamente. A estratégia de infraestrutura para garantir essa restrição ainda está sendo definida e será documentada em versão futura deste documento.
  
-### 1.4 Custos
- 
-Os custos estimados da infraestrutura são:
- 
-- **Servidores on-premise:** hardware próprio (custo único)
-- **Red Hat Enterprise Linux:** licenciamento por VM (custo recorrente anual) — Standard ~US$ 879/VM/ano, Premium ~US$ 1.429/VM/ano
-- **Banco de dados relacional:** responsabilidade do cliente (hardware, licença e operação)
-- **Self-hosted Runner:** grátis — instalado diretamente no servidor
-- **GitHub Actions:** grátis para repositórios públicos; minutos ilimitados para self-hosted runners
-- **Energia e conectividade:** variável conforme contrato
- 
-| Cenário | VMs sob nossa responsabilidade | Licença RHEL Standard/ano | Licença RHEL Premium/ano |
-|---------|-------------------------------|--------------------------|--------------------------|
-| Padrão adotado (5 VMs) | Receptor, MongoDB, Processador, Backend, Frontend | ~US$ 4.395 | ~US$ 7.145 |
-| Referência (2 VMs) | Receptor + MongoDB / Processador + Backend + Frontend | ~US$ 1.758 | ~US$ 2.858 |
-| Homologação (espelho) | +2 a +5 VMs | +US$ 1.758–4.395 | — (Developer Sub gratuita) |
- 
-> O ambiente de homologação pode utilizar a **Red Hat Developer Subscription**, oficialmente permitida para uso produtivo em até 16 sistemas, sem custo — eliminando o licenciamento duplicado para o ambiente de testes.
- 
-### 1.5 Política de Dados e Segurança
+### 1.4 Política de Dados e Segurança
  
 - Todas as **rotas privadas** são protegidas por autenticação.
 - Dados sensíveis — como senhas e tokens — são **armazenados como GitHub Secrets**, nunca no código.
@@ -61,30 +42,30 @@ Os custos estimados da infraestrutura são:
 - O runner é executado sob um **usuário dedicado sem privilégios de root**, isolando o processo de deploy do restante do sistema.
 - A política de persistência prevê que **todos os registros armazenados em produção devem ser mantidos**, garantindo integridade histórica e rastreabilidade.
  
-### 1.6 Ambientes
+### 1.5 Ambientes
  
 O projeto opera em dois ambientes isolados: **Produção** e **Homologação**, cada um com VMs, banco de dados e configurações dedicadas.
  
-#### 1.6.1 Produção
+#### 1.5.1 Produção
  
 - Utilizado pelos usuários finais.
 - O banco de dados **não pode ser apagado.**
 - O deploy exige **aprovação manual** via GitHub Environments antes de ser executado.
  
-#### 1.6.2 Homologação
+#### 1.5.2 Homologação
  
 - Usado pela equipe de desenvolvimento para testes de funcionalidades e validações pelo PO.
 - O ambiente é **resetado a cada nova release**, mantendo sempre um estado limpo para homologações.
  
-### 1.7 Diagrama da Arquitetura
+### 1.6 Diagrama da Arquitetura
  
 <img width="1200" height="600" alt="image" src="https://github.com/user-attachments/assets/911c5500-b603-4924-989a-3035dff998f5" />
  
-### 1.8 Teste de Carga e Teste de Estresse
+### 1.7 Teste de Carga e Teste de Estresse
  
 Os testes de carga e estresse não foram realizados durante este ciclo de desenvolvimento. Eles estão previstos para uma etapa futura, quando a aplicação estiver em um estágio mais avançado de maturidade e com infraestrutura de produção estabilizada.
  
-### 1.9 Requisitos de Servidor por Componente
+### 1.8 Requisitos de Servidor por Componente
  
 Todas as VMs fornecidas pelo cliente seguem a especificação padrão abaixo, aplicada uniformemente a cada componente:
  
@@ -97,7 +78,7 @@ Todas as VMs fornecidas pelo cliente seguem a especificação padrão abaixo, ap
  
 Os requisitos abaixo foram estimados com base no padrão de **1 insert por estação a cada 5 minutos**, **até 5 parâmetros por insert**, **50–200 usuários simultâneos** no dashboard e **1 ano de retenção de dados**. O banco de dados relacional não está incluído pois é de responsabilidade do cliente.
  
-#### 1.9.1 Capacidade por Faixa de Estações
+#### 1.8.1 Capacidade por Faixa de Estações
  
 Com 4 GB de RAM e single core por VM, o limite prático de cada componente é mais restrito do que em hardware dedicado. A tabela abaixo indica até quantas estações cada configuração suporta e o que começa a saturar primeiro.
  
@@ -112,7 +93,7 @@ Com 4 GB de RAM e single core por VM, o limite prático de cada componente é ma
  
 > **Restrição crítica do single core:** o Processador de Dados é o componente mais afetado — ele é CPU-bound por natureza (transformação e validação de dados em lote). Com 1 vCPU, workers paralelos não são viáveis. O tamanho do lote de processamento deve ser calibrado para não bloquear o event loop do Backend se ambos estiverem na mesma VM.
  
-#### 1.9.2 Padrão Adotado — 1 VM por Componente (5 VMs)
+#### 1.8.2 Padrão Adotado — 1 VM por Componente (5 VMs)
  
 Configuração obrigatória para este projeto, garantindo isolamento total de falhas e conformidade com os requisitos estratégicos do cliente. Cada VM opera com os recursos padrão especificados na seção 1.9.
  
@@ -127,7 +108,7 @@ Configuração obrigatória para este projeto, garantindo isolamento total de fa
  
 > O MongoDB recebe 50 GB de armazenamento (acima do mínimo de 30 GB) por ser o componente com maior pressão de disco — acumula documentos temporários das estações antes do processamento. Todos os demais componentes operam com o mínimo de 30 GB.
  
-#### 1.9.3 Referência — 2 VMs (restrição de hardware)
+#### 1.8.3 Referência — 2 VMs (restrição de hardware)
  
 Configuração mínima aceitável em cenários com restrição severa de hardware. Não recomendada para este projeto dado seu caráter estratégico. Com single core por VM, a coabitação de múltiplos processos intensivos aumenta significativamente o risco de degradação.
  
@@ -150,7 +131,7 @@ Configuração mínima aceitável em cenários com restrição severa de hardwar
  
 > **Atenção:** com 3 processos em 1 vCPU e 4 GB de RAM, qualquer burst do Processador (lote grande de dados) vai impactar diretamente o tempo de resposta do Backend e do Frontend. Essa configuração só é viável para cargas muito baixas (até ~20 estações).
  
-#### 1.9.4 Comparativo
+#### 1.8.4 Comparativo
  
 | Critério              | Referência (2 VMs)                                        | Padrão adotado (5 VMs)                              |
 |-----------------------|-----------------------------------------------------------|-----------------------------------------------------|
@@ -163,7 +144,7 @@ Configuração mínima aceitável em cenários com restrição severa de hardwar
 | **Custo RHEL/ano**    | ~US$ 1.758 (Standard)                                     | ~US$ 4.395 (Standard)                               |
 | **Manutenção**        | Mais acoplada — deploy afeta múltiplos serviços           | Mais simples — escopo isolado por VM                |
  
-#### 1.9.5 Vantagens e Desvantagens por Requisito
+#### 1.8.5 Vantagens e Desvantagens por Requisito
  
 | Requisito             | ✅ Com o requisito atendido                                           | ❌ Sem o requisito                                                        |
 |-----------------------|-----------------------------------------------------------------------|---------------------------------------------------------------------------|
