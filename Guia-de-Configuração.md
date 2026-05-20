@@ -279,55 +279,19 @@ O pipeline de CI é executado automaticamente via **GitHub Actions** sempre que 
  
 Um Pull Request só pode ser mergeado se:
  
-- O pipeline de CI for executado com sucesso
-- 100% dos testes passarem
-- Nenhuma falha crítica for detectada
-- O código for revisado (code review aprovado)
+- Pipeline de CI executado com sucesso (Zero falhas nas etapas).
+- 100% de cobertura dos testes do fluxo principal.
+- Revisão de Código (Code Review) aprovada por pelo menos dois membros da equipe.
 
 ### 6.2 Etapas do Pipeline
  
-| Etapa | Descrição |
-|---|---|
-| **Trigger** | Acionado ao abrir ou atualizar um PR para `master` ou `release` |
-| **Checkout** | Baixa o código do repositório para o runner |
-| **Setup Node.js** | Configura a versão do Node.js (v22) |
-| **Install** | Instala as dependências com `npm ci` |
-| **Build** | Compila o projeto com `npm run build` |
-| **Test** | Executa os testes unitários com `npm run test:unit` |
- 
-### 6.3 Workflow Completo
- 
-```yaml
-name: Continuous Integration
- 
-on:
-  pull_request:
-    branches: [ "release", "master" ]
- 
-jobs:
-  validate:
-    runs-on: ubuntu-latest
- 
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
- 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
- 
-      - name: Install dependencies
-        run: npm ci
- 
-      - name: Build
-        run: npm run build
- 
-      - name: Test
-        run: npm run test:unit
-```
- 
-> ℹ️ O pipeline utiliza **self-hosted runners** instalados nos servidores on-premise, garantindo que os testes rodem no mesmo ambiente de produção.
+| Etapa | Nome técnico | Descrição |
+| :--- | :--- | :--- |
+| **1. Gatilho** | *Trigger* | O servidor detecta o evento (Pull Request) e provisiona um ambiente para a execução. |
+| **2. Preparação** | *Checkout & Setup* | O ambiente virtual baixa o código do repositório e configura os runtimes e compiladores necessários para o projeto. |
+| **3. Instalação** | *Install* | Baixa e instala todas as dependências e bibliotecas externas exigidas pelo ecossistema do projeto. |
+| **4. Compilação** | *Build* | Compila a aplicação para garantir que o código está sintaticamente correto e livre de erros. |
+| **5. Validação** | *Test* | Executa as suítes de testes automatizados (unitários e linters). Se qualquer validação falhar, o pipeline trava e notifica a equipe. |
  
 <br>
  
