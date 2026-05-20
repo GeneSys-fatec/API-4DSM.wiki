@@ -27,5 +27,5 @@
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Rastreabilidade-de-Requisitos'>Rastreabilidade de Requisitos</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Testes-Unitários'>Testes Unitários</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Deploy-Automático'>Deploy Automático</a>
-- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Integração-Contínua-(CI)'>Integração Contínua (CI)</a>
+- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/CI-(Integração-Contínua)'>Integração Contínua (CI)</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Garantia-de-Qualidade'>Garantia de Qualidade (QA)</a>
