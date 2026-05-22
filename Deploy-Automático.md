@@ -63,7 +63,7 @@ O projeto opera em dois ambientes isolados: **Produção** e **Homologação**, 
  
 ### 1.7 Teste de Carga e Teste de Estresse
  
-Os testes de carga e estresse não foram realizados durante este ciclo de desenvolvimento. Eles estão previstos para uma etapa futura, quando a aplicação estiver em um estágio mais avançado de maturidade e com infraestrutura de produção estabilizada.
+<img width="1600" height="507" alt="image" src="https://github.com/user-attachments/assets/6538319c-f502-46cb-a0e2-0a918501237f" />
  
 ### 1.8 Requisitos de Servidor por Componente
  
