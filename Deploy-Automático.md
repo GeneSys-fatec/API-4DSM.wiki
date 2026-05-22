@@ -164,6 +164,6 @@ O workflow cuida tanto do deploy em **homologação** quanto em **produção**, 
 ### 2.1 Política de Deploy
  
 - Push na branch `release` → **Deploy em Homologação** (automático)
-- Push na branch `main` → **Deploy em Produção** (requer aprovação manual via GitHub Environments)
+- Push na branch `master` → **Deploy em Produção** (requer aprovação manual via GitHub Environments)
 
 ---
