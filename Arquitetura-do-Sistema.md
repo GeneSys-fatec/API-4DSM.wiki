@@ -160,14 +160,14 @@ O Front-end consome a API e exibe as informações ao usuário por meio de dashb
  
 O projeto adota **1 VM por componente (5 VMs)**, garantindo isolamento total de falhas e conformidade com os requisitos estratégicos do cliente.
  
-| VM | Componente | RAM | CPU | Armazenamento | Sistema Operacional | Restrições |
-|---|---|---|---|---|---|---|
-| 1 | Receptor de Dados | 4 GB | 1 vCPU | 30 GB SSD | RHEL 9 | Expõe apenas porta HTTP para as estações |
-| 2 | MongoDB | 4 GB | 1 vCPU | 50 GB SSD | RHEL 9 | Acessível apenas pelas VMs do Receptor e do Processador |
-| 3 | Processador de Dados | 4 GB | 1 vCPU | 30 GB SSD | RHEL 9 | Acessa MongoDB e banco do cliente; sem exposição externa |
-| 4 | Back-end API | 4 GB | 1 vCPU | 30 GB SSD | RHEL 9 | Acessa banco do cliente; expõe API apenas para o Frontend |
-| 5 | Front-end | 4 GB | 1 vCPU | 30 GB SSD | RHEL 9 | Única VM com acesso público |
-| — | **Total** | **20 GB** | **5 vCPUs** | **170 GB SSD** | — | — |
+| VM  | Componente           | RAM   | CPU          | Armazenamento | Sistema Operacional | Restrições                                               |
+|-----|----------------------|-------|--------------|---------------|---------------------|----------------------------------------------------------|
+| 1   | Receptor HTTP        | 2 GB  | 1 vCPU       | 10 GB SSD     | RHEL 9              | Expõe apenas porta HTTP para as estações                 |
+| 2   | MongoDB              | 4 GB  | 1 vCPU       | 50 GB SSD     | RHEL 9              | Acessível apenas pelas VMs do Receptor e do Processador  |
+| 3   | Processador de Dados | 2 GB  | 1 vCPU       | 20 GB SSD     | RHEL 9              | Acessa MongoDB e banco do cliente; sem exposição externa |
+| 4   | Back-end API         | 4 GB  | 1 vCPU       | 30 GB SSD     | RHEL 9              | Acessa banco do cliente; expõe API apenas para o Frontend|
+| 5   | Front-end            | 4 GB  | 1 vCPU       | 10 GB SSD     | RHEL 9              | Única VM com acesso público                              |
+| —   | **Total**            | **16 GB** | **5 vCPUs** | **120 GB SSD** | —                  | —                                                        |
  
 > ℹ️ O MongoDB recebe 50 GB de armazenamento por ser o componente com maior pressão de disco — acumula documentos temporários das estações antes do processamento.
  
