@@ -100,7 +100,7 @@ Interface web que consome a API do back-end. Exibe dashboards interativos, relat
  
 O diagrama abaixo ilustra como os dados percorrem o sistema, da estação física até o usuário final:
 
-![Arquitetura Física - API](https://github.com/user-attachments/assets/6e1b1b8c-373b-4f68-8f79-904ec7a572c4)
+![Arquitetura Física - API](https://github.com/user-attachments/assets/e059fc75-130e-4ff1-9b94-f3a76f12691e)
  
 ```
 [Estação ESP32]
