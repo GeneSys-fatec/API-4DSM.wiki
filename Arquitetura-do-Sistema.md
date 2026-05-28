@@ -225,56 +225,79 @@ A arquitetura foi dimensionada com margem de segurança para a demanda esperada,
 <br>
 
 ## 6. Custos de Infraestrutura
- 
-> ℹ️ Os valores abaixo são referências para planejamento orçamentário. O licenciamento do Red Hat Enterprise Linux é cobrado em dólar americano (US$) diretamente pela Red Hat ou por revendedor autorizado. A conversão para reais varia conforme a cotação vigente no momento da contratação.
- 
+
+> ℹ️ Os valores abaixo são referências para planejamento orçamentário do cliente.
+> O licenciamento do Red Hat Enterprise Linux é de responsabilidade do órgão público
+> contratante, cobrado diretamente pela Red Hat ou por revendedor autorizado em
+> dólar americano (US$). A conversão para reais varia conforme a cotação vigente
+> no momento da contratação.
+
 ### 6.1 Composição dos Custos
- 
+
 | Item | Tipo | Responsabilidade |
 |---|---|---|
-| **Servidores on-premise** | Custo único (hardware próprio) | Cliente |
-| **Red Hat Enterprise Linux (RHEL 9)** | Recorrente anual — por VM | Equipe GeneSys |
+| **Servidor físico on-premise** | Custo único (hardware próprio) | Cliente |
+| **Red Hat Enterprise Linux 9 (host físico)** | Recorrente anual — licença do OS do host | **Cliente** |
+| **Ubuntu Server 24.04 LTS (VMs guest)** | Gratuito — open source | Cliente |
 | **Banco de dados relacional (PostgreSQL)** | Hardware, licença e operação | Cliente |
-| **Self-hosted Runner** | Gratuito — instalado no servidor | Equipe GeneSys |
-| **GitHub Actions** | Gratuito para repositórios públicos + minutos ilimitados para self-hosted | Equipe GeneSys |
 | **Energia e conectividade** | Variável conforme contrato | Cliente |
- 
-### 6.2 Estimativa por Cenário
+| **Instalação e configuração do sistema** | Serviço único de implantação | Equipe GeneSys |
+| **Manutenção corretiva pós-entrega** | Resolução de falhas e bugs | Equipe GeneSys |
+| **Self-hosted Runner / GitHub Actions** | Gratuito | Equipe GeneSys |
 
-O custo de licenciamento RHEL varia conforme o número de VMs sob responsabilidade da equipe e o nível de suporte contratado. Os valores abaixo são os preços oficiais da loja Red Hat (redhat.com, 2025/2026).
+---
 
-### Preços oficiais por VM/ano
+### 6.2 Licenciamento RHEL — Referência para o Cliente
 
-| Tier | Preço/VM/ano |
+O sistema será implantado em VMs Ubuntu rodando sobre um servidor físico com
+RHEL 9 como hypervisor KVM. **O licenciamento RHEL cobre apenas o host físico —
+1 licença por servidor.** As VMs guest Ubuntu não possuem custo de licença.
+
+#### Preço oficial — 1 servidor físico (host)/ano
+
+| Tier | Suporte | Preço/ano |
+|---|---|---|
+| Standard | Horário comercial · Web e telefone · Casos ilimitados | US$ 878,90 |
+| **Premium** *(recomendado)* | 24x7 sev. 1 e 2 · Web e telefone · Casos ilimitados | **US$ 1.428,90** |
+
+#### Custo total do ambiente
+
+| Componente | Custo/ano |
 |---|---|
-| Self-Support | US$ 383,90 |
-| Standard | US$ 878,90 |
-| Premium | US$ 1.428,90 |
+| RHEL 9 Premium — 1 host físico | US$ 1.428,90 |
+| Ubuntu Server 24.04 LTS — todas as VMs guest | US$ 0,00 |
+| Homologação (Red Hat Developer Subscription) | US$ 0,00 |
+| **Total** | **US$ 1.428,90/ano** |
 
-> **Self-Support:** sem suporte ao cliente Red Hat. Não recomendado para produção. Apenas deploy em sistemas físicos.
-> **Standard:** suporte em horário comercial (9h–18h), canais web e telefone, casos ilimitados.
-> **Premium:** suporte 24x7 para severidades 1 e 2. Recomendado para ambientes de missão crítica (ex: Defesa Civil).
-
----
-
-### Comparativo por cenário
-
-| Cenário | VMs | Self-Support/ano | Standard/ano | Premium/ano |
-|---|---|---|---|---|
-| **Padrão adotado (5 VMs)** | Receptor, MongoDB, Processador, Backend, Frontend | US$ 1.919,50 | US$ 4.394,50 | US$ 7.144,50 |
-| **Homologação (espelho 5 VMs)** | +5 VMs adicionais | US$ 0 *(Developer Sub)* | US$ 0 *(Developer Sub)* | US$ 0 *(Developer Sub)* |
-| **Total padrão + homologação** | **10 VMs** | **US$ 1.919,50** | **US$ 4.394,50** | **US$ 7.144,50** |
+> O ambiente de homologação pode utilizar a **Red Hat Developer Subscription**,
+> oficialmente permitida para uso produtivo em até 16 sistemas sem custo.
 
 ---
 
-### Observações
+### 6.3 Custo por Usuário (Referência)
 
-- Os valores do cenário padrão (5 VMs) batem exatamente com os preços oficiais da loja Red Hat: ~US$ 4.395 Standard / ~US$ 7.145 Premium.
-- **Ambiente de homologação** pode utilizar a **Red Hat Developer Subscription**, oficialmente permitida para uso produtivo em até 16 sistemas sem custo — eliminando o licenciamento duplicado para o ambiente de testes.
-- Para ambientes de missão crítica como Defesa Civil, a licença **Premium** é recomendada pelo suporte 24x7.
-- A licença **Standard** cobre suporte em horário comercial e é adequada para equipes com operação diurna.
-### 6.3 Recomendação
- 
-Para um órgão público de Defesa Civil, onde o sistema opera em cenários críticos de gestão de riscos e desastres naturais, recomenda-se a **licença RHEL Premium** no ambiente de produção, garantindo suporte 24/7 e cobertura fora do horário comercial.
+| Métrica | Valor |
+|---|---|
+| Base de usuários (anual) | 5.000 usuários |
+| Pico de acesso simultâneo | 300 usuários/hora |
+| Custo RHEL Premium (1 host)/ano | US$ 1.428,90 |
+| **Custo por usuário/ano** | **US$ 0,29** |
+| **Custo por usuário/mês** | **US$ 0,024** |
+| **Custo por usuário em pico (300/hora)** | **US$ 4,76/hora** *(infraestrutura total)* |
+
+---
+
+### 6.4 Recomendação ao Cliente
+
+Para um órgão público de Defesa Civil, onde o sistema opera em cenários críticos
+de gestão de riscos e desastres naturais, recomenda-se a **licença RHEL Premium**
+para o host físico. O suporte 24x7 é indispensável em um ambiente onde incidentes
+críticos ocorrem fora do horário comercial — exatamente o período de maior risco
+em eventos de desastre natural. As VMs guest em Ubuntu eliminam qualquer custo
+adicional de licença, resultando no menor custo total de propriedade para o
+conjunto host + guest.
+
+A decisão final de licenciamento e contratação é de responsabilidade exclusiva
+do órgão público contratante.
  
 ---
