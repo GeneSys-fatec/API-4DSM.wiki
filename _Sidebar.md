@@ -28,3 +28,4 @@
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Deploy-Automático'>Deploy Automático</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/CI-(Integração-Contínua)'>Integração Contínua (CI)</a>
 - <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Garantia-de-Qualidade'>Garantia de Qualidade (QA)</a>
+- <a href='https://github.com/GeneSys-fatec/API-4DSM/wiki/Monitoramento'>Monitoramento</a>
