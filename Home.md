@@ -15,7 +15,7 @@ Aqui você encontrará todas as informações necessárias para entender o funci
 | 🏗️ **Arquitetura** | [Arquitetura do Sistema](https://github.com/GeneSys-fatec/API-4DSM/wiki/Arquitetura-do-Sistema) • [Modelo de Dados](https://github.com/GeneSys-fatec/API-4DSM/wiki/Modelagem-de-Dados) • [Rotas](https://github.com/GeneSys-fatec/API-4DSM/wiki/Documentação-das-Rotas) |
 | 🚀 **Implantação** | [Guia de Configuração](https://github.com/GeneSys-fatec/API-4DSM/wiki/Guia-de-Configuração) |
 | 🔄 **Processo** | [Metodologia Scrum](https://github.com/GeneSys-fatec/API-4DSM/wiki/Metodologia-Ágil-(Scrum)) • [Fluxo de Desenvolvimento](https://github.com/GeneSys-fatec/API-4DSM/wiki/Fluxo-de-Desenvolvimento) |
-| ⚙️ **DevOps** | [Rastreabilidade](https://github.com/GeneSys-fatec/API-4DSM/wiki/Rastreabilidade-de-Requisitos) • [Testes Unitários](https://github.com/GeneSys-fatec/API-4DSM/wiki/Testes-Unitários) • [Deploy Automático](https://github.com/GeneSys-fatec/API-4DSM/wiki/Deploy-Automático) • [CI](https://github.com/GeneSys-fatec/API-4DSM/wiki/Integração-Contínua-(CI)) • [QA](https://github.com/GeneSys-fatec/API-4DSM/wiki/Garantia-de-Qualidade) |
+| ⚙️ **DevOps** | [Rastreabilidade](https://github.com/GeneSys-fatec/API-4DSM/wiki/Rastreabilidade-de-Requisitos) • [Testes Unitários](https://github.com/GeneSys-fatec/API-4DSM/wiki/Testes-Unitários) • [Deploy Automático](https://github.com/GeneSys-fatec/API-4DSM/wiki/Deploy-Automático) • [CI](https://github.com/GeneSys-fatec/API-4DSM/wiki/Integração-Contínua-(CI)) • [QA](https://github.com/GeneSys-fatec/API-4DSM/wiki/Garantia-de-Qualidade) • [Monitoramento](https://github.com/GeneSys-fatec/API-4DSM/wiki/Monitoramento) |
  
 ---
  
@@ -80,7 +80,8 @@ Home
     ├─ Testes Unitários
     ├─ Deploy Automático
     ├─ Integração Contínua (CI)
-    └─ Garantia de Qualidade (QA)
+    ├─ Garantia de Qualidade (QA)
+    └─ Monitoramento
 ```
  
 ---
