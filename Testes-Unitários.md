@@ -44,12 +44,12 @@ O momento da correção define o custo financeiro e de esforço para o projeto. 
 A conclusão de uma funcionalidade está estritamente condicionada à política de qualidade:
 * Uma tarefa apenas alcança o status de `Concluído` (Done) mediante a entrega conjunta da lógica de negócio e seus respectivos testes unitários, com aprovação registrada de forma automatizada pela esteira de CI/CD e revisão humana concluída.
 
-##8. Definição da Menor Unidade de Código (Escopo dos Testes Unitários)
+## 8. Definição da Menor Unidade de Código (Escopo dos Testes Unitários)
 Para garantir que os testes unitários sejam rápidos, determinísticos e não dependam de infraestrutura externa (banco de dados, rede, brokers MQTT), a equipe deve focar em testar a menor unidade lógica possível. A menor unidade varia dependendo do paradigma de programação utilizado, mas sempre obedece à regra de validar estritamente a relação entre uma Entrada (Input) e sua Saída Esperada (Output).
 
 No ecossistema do projeto, as unidades classificam-se nas seguintes categorias:
 
-###8.1. Funções Puras (Síncronas)
+### 8.1. Funções Puras (Síncronas)
 São blocos de código independentes que não pertencem a nenhuma classe e não causam efeitos colaterais (não alteram variáveis externas ou estados globais). Dada a mesma entrada, elas sempre retornarão a mesma saída.
  - Onde se aplica: Principalmente no ecossistema Python (Processador de Dados) ou em arquivos utilitários (Utils/Helpers). Exemplos incluem rotinas de transformação matemática, formatação de datas e limpeza de payload.
 
