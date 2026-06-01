@@ -45,3 +45,28 @@ A conclusão de uma funcionalidade está estritamente condicionada à política 
 * Uma tarefa apenas alcança o status de `Concluído` (Done) mediante a entrega conjunta da lógica de negócio e seus respectivos testes unitários, com aprovação registrada de forma automatizada pela esteira de CI/CD e revisão humana concluída.
 
 ---
+
+##8. Definição da Menor Unidade de Código (Escopo dos Testes Unitários)
+Para garantir que os testes unitários sejam rápidos, determinísticos e não dependam de infraestrutura externa (banco de dados, rede, brokers MQTT), a equipe deve focar em testar a menor unidade lógica possível. A menor unidade varia dependendo do paradigma de programação utilizado, mas sempre obedece à regra de validar estritamente a relação entre uma Entrada (Input) e sua Saída Esperada (Output).
+
+No ecossistema do projeto, as unidades classificam-se nas seguintes categorias:
+
+###8.1. Funções Puras (Síncronas)
+São blocos de código independentes que não pertencem a nenhuma classe e não causam efeitos colaterais (não alteram variáveis externas ou estados globais). Dada a mesma entrada, elas sempre retornarão a mesma saída.
+ - Onde se aplica: Principalmente no ecossistema Python (Processador de Dados) ou em arquivos utilitários (Utils/Helpers). Exemplos incluem rotinas de transformação matemática, formatação de datas e limpeza de payload.
+
+ - Diretriz de Teste: O teste deve injetar os parâmetros de entrada e verificar com uma asserção direta se o retorno condiz com a regra de negócio.
+
+### 8.2. Métodos de Classe
+Em arquiteturas baseadas em Orientação a Objetos, a menor unidade não é a classe inteira (ex: um Controller ou Service completo), mas sim cada método individual contido nela.
+
+- Onde se aplica: Ecossistema Node.js/TypeScript, especificamente nas camadas de Backend.
+
+ - Diretriz de Teste: O método deve ser testado isoladamente. Se o método possuir dependências de outras classes ou serviços (ex: chamadas ao repositório do banco de dados), essas dependências devem ser obrigatoriamente simuladas (mockadas). O objetivo é atestar a lógica do método em si, e não a integração com o banco.
+
+### 8.3. Funções e Métodos Assíncronos (Async/Await)
+São unidades que dependem de tempo de processamento, resolução de Promises (Node.js) ou execução de Corrotinas (Python). A unidade continua sendo o escopo da função, porém o fluxo de validação exige controle de concorrência.
+
+- Onde se aplica: Casos de uso, lógicas de integração simulada e Custom Hooks complexos.
+
+- Diretriz de Teste: O ambiente de teste deve ser configurado para aguardar (await) a resolução da lógica. É obrigatório testar os dois caminhos possíveis da assincronicidade: o cenário de sucesso (resolve) e o cenário de falha/rejeição (catch/reject). Conforme a regra de proteção de pipeline (Tópico 4), testes assíncronos devem estar sujeitos a limites de Timeout para evitar o travamento da esteira.
