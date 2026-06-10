@@ -7,8 +7,7 @@ O projeto utiliza Git Flow com 3 branches principais:
 
 | Branch | Descrição |
 |------------|------------|
-| **develop** | Branch principal de **desenvolvimento** → utilizada para integrar as funcionalidades concluídas pelas branches de tarefa. |
-| **release** | Criada a partir da `develop` → utilizada para testes finais, correções de bugs e ajustes antes do merge na `master`. |
+| **develop** | Branch principal de **desenvolvimento** → utilizada para integrar as funcionalidades concluídas pelas branches de tarefa, para testes finais, correções de bugs e ajustes antes do merge na `master`. |
 | **master** | Branch principal de **produção** → versão estável e pronta para uso do sistema. |
 
 ![Fluxograma do Processo de Desenvolvimento](https://github.com/user-attachments/assets/6d12f325-4e20-4e47-a1e6-258401810833)
@@ -183,50 +182,39 @@ Possíveis resultados:
 ✅ **Aprovado**
 
 15. O Desenvolvedor B realiza o **merge da branch da tarefa na** `develop`.
-16. Após o merge, são realizados **testes adicionais na branch develop**.
 
 ---
 
-### 6️⃣ Criação da Release
+### 6️⃣ Homologação da Develop
 
-17. Um dos desenvolvedores (B, C ou D) cria um **Pull Request da** `develop` **para** `release`.
-
-Objetivo da release:
-- Realizar **testes finais**.
-- Validar estabilidade da aplicação.
-- Corrigir eventuais bugs antes da produção.
-
----
-
-### 7️⃣ Homologação da Release
-18. A equipe realiza **testes finais (homologação)** na branch **release**.
+16. A equipe realiza **testes finais (homologação)** na branch **develop**.
 
 Possíveis resultados:
 
 ❌ **Reprovado**
 
-19. A tarefa retorna para _Reprovado_.
-20. O Desenvolvedor A realiza correções e reinicia o fluxo de revisão.
+17. A tarefa retorna para _Reprovado_.
+18. O Desenvolvedor A realiza correções e reinicia o fluxo de revisão.
 
 ✅ **Aprovado**
 
-21. O Pull Request recebe aprovação com a mensagem:
+19. O Pull Request recebe aprovação com a mensagem:
 ```bash
 Aprovado! 👍
 ```
 
 ---
 
-### 8️⃣ Deploy para produção
-22. O Desenvolvedor A realiza o **merge da** `release` **para** `master`.
+### 7️⃣ Deploy para produção
+20. O Desenvolvedor A realiza o **merge da** `develop` **para** `master`.
 
 A branch master representa a versão estável de produção do sistema.
 
 ---
 
-### 9️⃣ Conclusão da tarefa
-23. Após o merge em produção, o Desenvolvedor A altera o status da tarefa no Jira para _Concluído_.
-24. A funcionalidade passa a fazer parte da versão oficial do sistema.
+### 8️⃣ Conclusão da tarefa
+21. Após o merge em produção, o Desenvolvedor A altera o status da tarefa no Jira para _Concluído_.
+22. A funcionalidade passa a fazer parte da versão oficial do sistema.
 
 ---
 
@@ -239,10 +227,9 @@ A branch master representa a versão estável de produção do sistema.
 5. Cria PR para develop;
 6. Code review (aprovação ou correção);
 7. Merge na develop;
-8. PR da develop para release;
-9. Testes finais (homologação);
-10. Merge da release para master;
-11. Tarefa marcada como _Concluída_.
+8. Testes finais (homologação);
+9. Merge da develop para master;
+10. Tarefa marcada como _Concluída_.
 
 <img width="1063" height="617" alt="image" src="https://github.com/user-attachments/assets/dc763624-1351-477c-afd5-2e88376319a8" />
 
