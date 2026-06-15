@@ -1,6 +1,6 @@
 # 1. Monitoramento
 
-O projeto possui um sistema de monitoramento utilizando **Prometheus**, **Grafana**, **Alertmanager** e **Node Exporter**, com o objetivo de acompanhar continuamente a saúde e o desempenho da infraestrutura responsável por atender o órgão de defesa civil ambiental.
+O projeto possui um sistema de monitoramento utilizando **Prometheus**, **Grafana** e **Node Exporter**, com o objetivo de acompanhar continuamente a saúde e o desempenho da infraestrutura responsável por atender o órgão de defesa civil ambiental.
 
 As métricas monitoradas incluem utilização de CPU, memória, swap e espaço em disco de cada uma das cinco máquinas virtuais que compõem a arquitetura da solução, além da disponibilidade dos serviços que compõem a aplicação.
 
@@ -19,9 +19,8 @@ Com base nas regras configuradas, o Prometheus pode acionar alertas sempre que u
 | Componente | Função |
 |------------|---------|
 | Prometheus | Coleta e armazena as métricas da infraestrutura |
-| Alertmanager | Recebe os alertas gerados pelo Prometheus e os encaminha para os canais configurados |
 | Node Exporter | Exporta métricas do sistema operacional, como CPU, memória, disco e rede |
-| Grafana | Gera dashboards e painéis para visualização das métricas armazenadas pelo Prometheus |
+| Grafana | Gera dashboards e painéis para visualização das métricas armazenadas pelo Prometheus e gerencia o disparo visual dos alertas configurados |
 
 ---
 
@@ -264,18 +263,20 @@ Após a importação, os dashboards estarão disponíveis para acompanhamento da
 ---
 
 # 5. Regras de Alerta e Métricas Monitoradas
+Para garantir uma resposta escalonada e permitir que a equipe entre em ação caso ocorra algum incidente, foram definidos dois níveis de severidade: estado de atenção e estado crítico. Isso permite que a equipe tome medidas preventivas antes que os serviços caiam completamente ou comecem a apresentar travamentos e falhas que comprometam o funcionamento do sistema.
 
 ## 5.1 Regras de Alerta
 
-| Alerta | Condição de Disparo | Tempo de Persistência |
-|----------|----------|----------|
-| CPU Alta | Utilização de CPU ≥ 90% | 5 minutos |
-| Memória Alta | Utilização de memória ≥ 90% | 5 minutos |
-| Swap Alta | Utilização de swap ≥ 50% | 2 minutos |
-| Disco Crítico | Utilização de disco ≥ 85% | 10 minutos |
-| Serviço Indisponível | Instância offline (up = 0) | 1 minuto |
+| Componente         | Métrica Monitorada | Condição de Atenção | Condição Crítica | Tempo de Persistência |
+|-------------------|-------------------|------------------------------|----------------------------|----------------------|
+| VM1 - Receptor HTTP | Utilização de CPU | > 70% e ≤ 85% | > 85% | 5 minutos |
+| VM2 - MongoDB | Memória RAM Livre | < 30% e ≥ 15% | < 15% | 5 minutos |
+| VM2 - MongoDB | Espaço em Disco | > 80% e ≤ 90% | > 90% | 5 minutos |
+| VM3 - Processador | Utilização de CPU | > 75% e ≤ 90% | > 90% | 5 minutos |
+| VM4 - Backend API | Utilização de CPU | > 70% e ≤ 85% | > 85% | 5 minutos |
+| VM5 - Frontend | Utilização de CPU | > 70% e ≤ 85% | > 85% | 5 minutos |
+| Todas as VMs | Status da Máquina | N/A | Offline (`up = 0`) | 1 minuto |
 
-Quando integrado ao Alertmanager, os alertas em estado **Firing** podem ser encaminhados automaticamente para canais de comunicação previamente configurados, como e-mail, Discord, Slack ou Microsoft Teams.
 
 ## 5.2 Regras de Alerta dos Serviços da Aplicação
 
