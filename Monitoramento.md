@@ -277,6 +277,70 @@ Para garantir uma resposta escalonada e permitir que a equipe entre em ação ca
 | VM5 - Frontend | Utilização de CPU | > 70% e ≤ 85% | > 85% | 5 minutos |
 | Todas as VMs | Status da Máquina | N/A | Offline (`up = 0`) | 1 minuto |
 
+## 5.2 Plano de Resposta aos Alertas
+
+### CPU (Receptor HTTP, Processador, Backend API e Frontend)
+
+| Item | Descrição |
+|--------|--------|
+| Função | Garantir capacidade de processamento dos serviços da aplicação |
+| Possíveis causas | Aumento de requisições das estações (Receptor HTTP), crescimento do volume de dados processados (Processador), aumento de consultas e regras de negócio executadas (Backend API) ou crescimento do número de acessos simultâneos (Frontend) |
+| Impacto | Lentidão, aumento de latência, filas acumuladas ou indisponibilidade parcial dos serviços |
+| Atenção | Investigar a causa do aumento de CPU. Verificar se houve crescimento da carga esperada do sistema (mais estações, mais processamento de dados ou mais acessos de usuários) ou se o consumo foi provocado por comportamento anormal, como filas acumuladas, consultas ineficientes, processamento excessivo, loops, vazamentos de memória ou falhas na aplicação. Confirmar se o aumento é temporário ou uma tendência contínua e avaliar se a capacidade atual da VM continuará suficiente para suportar a demanda prevista. Caso a capacidade atual não seja suficiente, planejar a ampliação dos recursos computacionais da VM antes que o serviço atinja estado crítico. |
+| Crítico | Uso de CPU acima do limite configurado para o serviço de forma contínua por 5 minutos; ação: aumentar a capacidade computacional da VM |
+
+### Memória RAM (MongoDB)
+
+| Item | Descrição |
+|--------|--------|
+| Função | Manter dados e índices frequentemente acessados em memória |
+| Possíveis causas | Crescimento do volume de dados armazenados e aumento do working set do banco de dados |
+| Impacto | Lentidão em consultas e gravações |
+| Atenção | Investigar a causa do aumento do consumo de memória. Verificar se houve crescimento esperado do volume de dados e das consultas realizadas ou se existem consultas ineficientes, índices ausentes ou aumento da quantidade de dados mantidos em cache pelo banco de dados. Confirmar se o crescimento é temporário ou recorrente e avaliar se a memória disponível continuará suficiente para suportar a demanda prevista. Caso necessário, planejar a ampliação da memória RAM antes que o serviço atinja estado crítico. |
+| Crítico | Uso de memória RAM acima do limite configurado para o alerta de forma contínua por 5 minutos; ação: aumentar a memória RAM da VM |
+
+### Espaço em Disco (MongoDB)
+
+| Item | Descrição |
+|--------|--------|
+| Função | Armazenar o histórico das medições meteorológicas |
+| Possíveis causas | Crescimento contínuo do volume de dados armazenados |
+| Impacto | Impossibilidade de armazenar novas medições |
+| Atenção | Investigar a causa do crescimento do armazenamento. Verificar se o aumento está dentro do esperado para a quantidade de estações monitoradas e para a política de retenção de dados adotada. Identificar quais coleções estão consumindo mais espaço e estimar o tempo restante até atingir a capacidade máxima. Caso necessário, planejar a expansão do armazenamento antes que o serviço atinja estado crítico. |
+| Crítico | Uso de disco acima do limite configurado para o alerta de forma contínua por 5 minutos; ação: expandir o armazenamento da VM |
+
+### Observação
+
+Em cenários de crescimento da carga, os componentes devem ser monitorados na seguinte ordem de prioridade:
+
+1. **Receptor HTTP** — primeiro ponto de entrada dos dados das estações; qualquer gargalo afeta toda a cadeia de processamento.
+2. **Processador** — responsável por consolidar e transformar os dados recebidos; tende a ser o primeiro componente CPU-bound da arquitetura.
+3. **Backend API** — pode sofrer impacto devido ao aumento de consultas e regras de negócio executadas.
+4. **Frontend** — normalmente é o último componente a apresentar gargalos de CPU, pois sua principal função é servir a interface aos usuários.
+
+Para o MongoDB, a prioridade é monitorar primeiro o consumo de **memória RAM** (working set e cache) e, em seguida, o **espaço em disco**, pois problemas de memória costumam impactar o desempenho antes do esgotamento do armazenamento.
+
+### Todas as VMs - Status da Máquina
+
+| Item | Descrição |
+|--------|--------|
+| Função | Garantir a disponibilidade dos serviços da infraestrutura |
+| Possíveis causas | Falha de hardware, sistema operacional ou indisponibilidade da VM |
+| Impacto | Indisponibilidade total do serviço afetado |
+| Crítico | Restaurar imediatamente a VM ou o serviço afetado e acionar mecanismos de redundância |
+| Escalabilidade | Alta disponibilidade (redundância e tolerância a falhas) |
+
+---
+
+## 5.2 Regras de Alerta dos Serviços da Aplicação
+
+| Alerta | Condição de Disparo | Tempo de Persistência |
+|---------|---------|---------|
+| Serviço HTTP fora do ar (Receptor) | Serviço não responde a requisições HTTP | 1 minuto |
+| MongoDB indisponível | Falha de conexão com o banco de dados | 1 minuto |
+| Fila de Processamento Travada | A fila não consome novos dados por acúmulo ou bloqueio | 5 minutos |
+| API com falhas críticas (Backend) | Aumento contínuo de erros HTTP (ex: 5xx) | 1 minuto |
+| Site indisponível (Frontend) | Aplicação não acessível ao usuário final | 1 minuto |
 
 ## 5.2 Regras de Alerta dos Serviços da Aplicação
 
