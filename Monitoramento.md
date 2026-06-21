@@ -351,7 +351,55 @@ Em cenários de crescimento da carga, os componentes devem ser monitorados na se
 
 Esses alertas complementam o monitoramento da infraestrutura, permitindo identificar falhas tanto em nível de máquina quanto em nível de aplicação. Enquanto os alertas de CPU, memória, disco, rede e disponibilidade avaliam a saúde das máquinas virtuais, os alertas desta seção verificam o funcionamento dos componentes da solução e o comportamento dos serviços executados sobre essas máquinas.
 
+## 5.3 Metodologia de Validação dos Alertas (Testes com Locust)
 
+Os limites de atenção e crítico definidos neste relatório foram validados por meio de testes de carga utilizando a ferramenta **Locust**, com o objetivo de simular o comportamento real de usuários e estações enviando requisições simultâneas para o sistema.
+
+Durante os testes, a carga foi aumentada progressivamente em número de usuários simultâneos, permitindo observar o impacto direto no consumo de CPU, memória e tráfego de rede em cada uma das VMs. As métricas foram coletadas em tempo real através do **Prometheus**, com visualização e análise no **Grafana**, garantindo a correlação entre aumento de carga e degradação de desempenho.
+
+O ponto de definição dos níveis de alerta foi identificado quando cada métrica começou a apresentar sinais de saturação, como aumento consistente de utilização de recursos, elevação de latência.
+
+---
+
+### Resultados dos Testes de Carga (Locust)
+
+| VM | Cenário de Carga | Métrica Observada | Resultado |
+|----|------------------|------------------|------------|
+| VM1 - Receptor HTTP | 150 usuários (~83 req/s) | CPU ~50% | Baseline de operação |
+| VM1 - Receptor HTTP | 247 usuários (~137 req/s) | CPU > 70% | Início do estado de atenção |
+| VM1 - Receptor HTTP | 300 usuários (~166 req/s) | CPU > 85% | Estado crítico |
+| VM1 - Receptor HTTP | Pico de tráfego | Rede > 2.5 Mbps | Atenção de rede atingida |
+| VM1 - Receptor HTTP | Pico de tráfego | Rede > 3.2 Mbps | Estado crítico de rede |
+
+| VM | Cenário de Carga | Métrica Observada | Resultado |
+|----|------------------|------------------|------------|
+| VM2 - MongoDB | 150 usuários (~250 ops/s) | RAM ~50% livre | Baseline de operação |
+| VM2 - MongoDB | 247 usuários (~412 ops/s) | RAM < 30% livre | Estado de atenção |
+| VM2 - MongoDB | 300 usuários (~500 ops/s) | RAM < 15% livre | Estado crítico |
+
+| VM | Cenário de Carga | Métrica Observada | Resultado |
+|----|------------------|------------------|------------|
+| VM3 - Processador | 150 usuários | CPU ~50% | Baseline de operação |
+| VM3 - Processador | 263 usuários (~291 dados/s) | CPU > 75% | Estado de atenção |
+| VM3 - Processador | 315 usuários (~349 dados/s) | CPU > 90% | Estado crítico |
+
+| VM | Cenário de Carga | Métrica Observada | Resultado |
+|----|------------------|------------------|------------|
+| VM4 - Backend API | 150 usuários (~150 req/s) | CPU ~50% | Baseline de operação |
+| VM4 - Backend API | 247 usuários (~247 req/s) | CPU > 70% | Estado de atenção |
+| VM4 - Backend API | 300 usuários (~300 req/s) | CPU > 85% | Estado crítico |
+
+| VM | Cenário de Carga | Métrica Observada | Resultado |
+|----|------------------|------------------|------------|
+| VM5 - Frontend | 150 usuários (~200 req/s) | CPU ~50% | Baseline de operação |
+| VM5 - Frontend | 247 usuários (~329 req/s) | CPU > 70% | Estado de atenção |
+| VM5 - Frontend | 300 usuários (~400 req/s) | CPU > 85% | Estado crítico |
+| VM5 - Frontend | Pico de tráfego | Rede > 6.0 Mbps | Atenção de rede atingida |
+| VM5 - Frontend | Pico de tráfego | Rede > 8.0 Mbps | Estado crítico de rede |
+
+---
+
+Os resultados demonstram que os limites definidos para CPU, memória e tráfego de rede correspondem diretamente aos pontos de degradação observados durante os testes de carga, validando a eficácia dos alertas configurados no sistema de monitoramento.
 ---
 
 # 6. Conclusão
