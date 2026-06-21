@@ -351,6 +351,7 @@ Em cenários de crescimento da carga, os componentes devem ser monitorados na se
 
 Esses alertas complementam o monitoramento da infraestrutura, permitindo identificar falhas tanto em nível de máquina quanto em nível de aplicação. Enquanto os alertas de CPU, memória, disco, rede e disponibilidade avaliam a saúde das máquinas virtuais, os alertas desta seção verificam o funcionamento dos componentes da solução e o comportamento dos serviços executados sobre essas máquinas.
 
+
 ---
 
 # 6. Conclusão
