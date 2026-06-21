@@ -397,9 +397,8 @@ O ponto de definição dos níveis de alerta foi identificado quando cada métri
 | VM5 - Frontend | Pico de tráfego | Rede > 6.0 Mbps | Atenção de rede atingida |
 | VM5 - Frontend | Pico de tráfego | Rede > 8.0 Mbps | Estado crítico de rede |
 
----
+Os resultados demonstram que os limites definidos para CPU, memória e tráfego de rede correspondem aos pontos de degradação observados nos testes de carga, validando os alertas configurados no sistema de monitoramento.
 
-Os resultados demonstram que os limites definidos para CPU, memória e tráfego de rede correspondem diretamente aos pontos de degradação observados durante os testes de carga, validando a eficácia dos alertas configurados no sistema de monitoramento.
 ---
 
 # 6. Conclusão
