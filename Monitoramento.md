@@ -277,7 +277,7 @@ Para garantir uma resposta escalonada e permitir que a equipe entre em ação ca
 | VM4 - Backend API     | Utilização de CPU      | > 70% e ≤ 85%              | > 85%            | 5 minutos              |
 | VM5 - Frontend        | Utilização de CPU      | > 70% e ≤ 85%              | > 85%            | 5 minutos              |
 | VM5 - Frontend        | Tráfego de Rede        | > 6.0 Mbps                | > 8.0 Mbps       | 5 minutos              |
-| Todas as VMs | Status da Máquina | N/A | Offline (`up = 0`) | Imediato (0 minutos) |
+| Todas as VMs | Status da Máquina | N/A | Offline (`up = 0`) | Imediato |
 
 ## 5.2 Plano de Resposta aos Alertas
 
