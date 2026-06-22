@@ -314,12 +314,12 @@ Para garantir uma resposta escalonada e permitir que a equipe entre em ação ca
 ### Tráfego de Rede (Receptor HTTP e Frontend)
 
 | Item | Descrição |
-|--------|--------|
-| Função | Garantir a capacidade de comunicação entre os componentes do sistema e seus usuários |
-| Possíveis causas | Crescimento do número de estações enviando dados, aumento do número de usuários acessando a aplicação ou crescimento do volume de dados trafegados |
-| Impacto | Aumento da latência, perda de pacotes, lentidão na aplicação ou indisponibilidade do serviço |
-| Atenção | Identificar se o aumento de tráfego de rede é decorrente de tráfego legítimo das estações/sensores ou anômalo. Monitorar as métricas de latência e estabilidade das conexões para verificar se o consumo se estabiliza ou continua em crescimento. |
-| Crítico | Saturação iminente do canal de comunicação da VM na AWS. Ação: avaliar necessidade de escala vertical de rede ou implementação de CDN para o Frontend para redução de carga na instância. |
+|------|------------|
+| Função | Garantir a comunicação entre os componentes do sistema e os usuários |
+| Possíveis causas | Aumento de estações enviando dados, crescimento de usuários acessando o sistema ou maior volume de dados trafegados |
+| Impacto | Aumento de latência, lentidão nas respostas, perda de pacotes ou indisponibilidade do serviço |
+| Atenção | Verificar se o aumento de tráfego é esperado (uso normal do sistema) ou anômalo. Monitorar latência e estabilidade das conexões para identificar se o consumo se mantém ou continua crescendo. |
+| Crítico | Rede próxima da saturação, com risco de falhas na comunicação. Ação: aumentar capacidade de rede da infraestrutura (largura de banda ou instância mais robusta) ou otimizar a comunicação entre frontend, backend e sensores para reduzir o volume de requisições. |
 ### Observação
 
 Em cenários de crescimento da carga, os componentes devem ser monitorados na seguinte ordem de prioridade:
@@ -396,6 +396,14 @@ O ponto de definição dos níveis de alerta foi identificado quando cada métri
 | VM5 - Frontend | 300 usuários (~400 req/s) | CPU > 85% | Estado crítico |
 | VM5 - Frontend | Pico de tráfego | Rede > 6.0 Mbps | Atenção de rede atingida |
 | VM5 - Frontend | Pico de tráfego | Rede > 8.0 Mbps | Estado crítico de rede |
+
+
+  <img src="https://github.com/user-attachments/assets/59cf49f4-a0d2-4e66-917e-2f73d40ba6db" width="800"/>
+
+
+  <img src="https://github.com/user-attachments/assets/970ee913-5d96-407e-8489-c947a3cc217d" width="800"/>
+
+
 
 Os resultados demonstram que os limites definidos para CPU, memória e tráfego de rede correspondem aos pontos de degradação observados nos testes de carga, validando os alertas configurados no sistema de monitoramento.
 
