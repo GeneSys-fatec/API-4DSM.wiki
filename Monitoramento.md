@@ -291,7 +291,7 @@ Para garantir uma resposta escalonada e permitir que a equipe entre em ação ca
 | Atenção | Investigar a causa do aumento de CPU. Verificar se houve crescimento da carga esperada do sistema ou se o consumo foi provocado por comportamento anormal, como processamento excessivo, consultas ineficientes, loops ou falhas na aplicação. Confirmar se o aumento é temporário ou recorrente e avaliar se a capacidade atual da VM continuará suficiente para suportar a demanda prevista. Caso necessário, planejar a ampliação dos recursos computacionais da VM antes que o serviço atinja estado crítico. |
 | Crítico | Uso de CPU acima do limite configurado para o serviço de forma contínua por 5 minutos; ação: aumentar a capacidade computacional da VM. |
 
-### Memória RAM (Receptor HTTP, Processador, Backend API e MongoDB)
+### Memória RAM (MongoDB)
 
 | Item | Descrição |
 |--------|--------|
